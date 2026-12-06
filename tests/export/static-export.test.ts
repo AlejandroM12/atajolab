@@ -57,14 +57,16 @@ test("upcoming microapps are noindex in both languages; available ones are index
   }
 });
 
-test("sitemap lists both languages with alternates, includes Agendia and skips upcoming tools", () => {
+test("sitemap lists both languages with alternates, includes the available tools and skips upcoming ones", () => {
   const sitemap = readFileSync(join(outDir, "sitemap.xml"), "utf8");
   assert.ok(sitemap.includes("<loc>https://atajolab.dev/es/</loc>"));
   assert.ok(sitemap.includes("<loc>https://atajolab.dev/en/solutions/</loc>"));
   assert.ok(sitemap.includes('hreflang="x-default"'));
   assert.ok(sitemap.includes("<loc>https://atajolab.dev/es/microapps/agendia/</loc>"), "Agendia missing from sitemap");
   assert.ok(sitemap.includes("<loc>https://atajolab.dev/en/microapps/agendia/</loc>"), "Agendia missing from sitemap");
-  assert.ok(!sitemap.includes("calculadora-costos-precios"), "upcoming tool in sitemap");
+  assert.ok(sitemap.includes("<loc>https://atajolab.dev/es/microapps/calculadora-costos-precios/</loc>"), "cost calculator missing from sitemap");
+  assert.ok(sitemap.includes("<loc>https://atajolab.dev/en/microapps/cost-pricing-calculator/</loc>"), "cost calculator missing from sitemap");
+  assert.ok(!sitemap.includes("calculadora-tarifa-hora"), "upcoming tool in sitemap");
 });
 
 test("the store is linked from the home and the catalog in both languages", () => {

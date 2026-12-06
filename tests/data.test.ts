@@ -234,3 +234,15 @@ test("the sections of AtajoLab QR have the same structure in both languages and 
   }
 });
 
+test("the cost calculator is available, free, and links to its own site; the hourly rate calculator is still upcoming", () => {
+  const costs = microappSources.find((a) => a.id === "calculadora-costos-precios")!;
+  assert.equal(costs.status, "AVAILABLE");
+  assert.equal(costs.pricingModel, "FREE");
+  assert.equal(costs.appUrl, "https://costos.atajolab.dev");
+  assert.equal(costs.price, undefined);
+  assert.notEqual(costs.checkout?.enabled, true);
+  assert.ok(costs.images.length >= 3);
+  const hourly = microappSources.find((a) => a.id === "calculadora-tarifa-hora")!;
+  assert.equal(hourly.status, "COMING_SOON");
+  assert.equal(hourly.appUrl, undefined);
+});
