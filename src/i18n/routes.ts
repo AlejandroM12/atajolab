@@ -2,19 +2,21 @@ import { locales, type Locale, type Localized } from "./config";
 import { findAlternate } from "./alternate";
 import { microappSources } from "../data/microapps";
 import { projectSources } from "../data/projects";
+import { areaPaths, areaSources } from "../data/studio";
 
 /**
  * Localized URLs. Every route exists once per language, with its own slug:
  * /es/soluciones/ ↔ /en/solutions/, /es/microapps/calculadora-costos-precios/ ↔ /en/microapps/cost-pricing-calculator/.
  */
 
-export type PageKey = "home" | "microapps" | "solutions" | "projects" | "contact" | "faq";
+export type PageKey = "home" | "microapps" | "solutions" | "projects" | "studio" | "contact" | "faq";
 
 export const pageSegments: Record<PageKey, Localized<string>> = {
   home: { es: "", en: "" },
   microapps: { es: "microapps", en: "microapps" },
   solutions: { es: "soluciones", en: "solutions" },
   projects: { es: "proyectos", en: "projects" },
+  studio: { es: "estudio", en: "studio" },
   contact: { es: "contacto", en: "contact" },
   faq: { es: "preguntas-frecuentes", en: "faq" },
 };
@@ -58,9 +60,10 @@ export function projectPaths(id: string): Localized<string> {
 
 /** Every page of the site, with its URL in each language. */
 export function allRoutes(): Localized<string>[] {
-  const pages: PageKey[] = ["home", "microapps", "solutions", "projects", "contact", "faq"];
+  const pages: PageKey[] = ["home", "microapps", "solutions", "projects", "studio", "contact", "faq"];
   return [
     ...pages.map(pagePaths),
+    ...areaSources.map((area) => areaPaths(area.id)),
     ...microappSources.map((app) => microappPaths(app.id)),
     ...projectSources.map((project) => projectPaths(project.id)),
   ];

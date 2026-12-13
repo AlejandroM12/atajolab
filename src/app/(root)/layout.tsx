@@ -4,8 +4,8 @@ import { pagePath, pagePaths } from "@/i18n/routes";
 import { site } from "@/data/site";
 import { languageAlternates } from "@/lib/metadata";
 import { fontVariables } from "@/lib/fonts";
-import { ThemeScript } from "@/components/theme/theme-script";
 import "../globals.css";
+import "../stage.css";
 
 const target = pagePath("home", defaultLocale);
 
@@ -26,7 +26,6 @@ export default function RootRedirectLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={htmlLang[defaultLocale]} className={`${fontVariables} h-full antialiased`} suppressHydrationWarning>
       <head>
-        <ThemeScript />
         <meta httpEquiv="refresh" content={`0; url=${target}`} />
         <script
           dangerouslySetInnerHTML={{

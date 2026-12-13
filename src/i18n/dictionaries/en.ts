@@ -6,7 +6,7 @@ export const en: Dictionary = {
     siteDescription:
       "Easy-to-use tools and custom solutions that help shops, professionals and small businesses win customers, get organized and save time.",
     defaultTitle: "AtajoLab: tools and custom solutions for your business",
-    ogImageAlt: "AtajoLab: tools and custom solutions for your business.",
+    ogImageAlt: "AtajoLab, a full-service digital studio: we build the digital side of your business.",
   },
   a11y: {
     skipToContent: "Skip to content",
@@ -207,7 +207,7 @@ export const en: Dictionary = {
         "Whoever handles them sees every request organized in one dashboard.",
         "You can add notes, assign owners and schedule interviews.",
       ],
-      note: "Adhera is an AtajoLab project built to show the kind of custom solution we can develop. It is not a product for sale or an implementation for a client.",
+      note: "Adhera is a demonstration built to show the kind of custom solution we can develop. It is not a product for sale or an implementation for a client.",
       cta: "See the project",
       allProjects: "See all projects",
     },
@@ -354,7 +354,7 @@ export const en: Dictionary = {
     description:
       "Custom solutions and tools of our own. For each one we explain the problem it solves, how it works and, at the end, the technology behind it.",
     listLabel: "Project list",
-    kinds: { CUSTOM_DEVELOPMENT: "Working demo", OWN_PRODUCT: "Our own tool" },
+    kinds: { CUSTOM_DEVELOPMENT: "Working demo" },
     stack: "Technology",
     viewCase: "See the project",
     bannerTitle: "Want something like this for your business?",

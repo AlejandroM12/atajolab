@@ -12,18 +12,12 @@ export function BrowserFrame({
   className?: string;
 }) {
   return (
-    <div className={cn("overflow-hidden rounded-xl border border-line bg-card shadow-float", className)}>
-      <div className="flex items-center gap-3 border-b border-line bg-surface px-3 py-2" aria-hidden="true">
-        <div className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-line-strong" />
-          <span className="size-2.5 rounded-full bg-line-strong" />
-          <span className="size-2.5 rounded-full bg-line-strong" />
-        </div>
-        {url && (
-          <span className="truncate rounded-md bg-card px-2.5 py-0.5 text-[0.7rem] font-medium text-muted ring-1 ring-line">
-            {url}
-          </span>
-        )}
+    <div className={cn("overflow-hidden border border-line bg-card shadow-float", className)}>
+      <div className="flex h-8 items-center gap-1.5 border-b border-line bg-surface px-3" aria-hidden="true">
+        <span className="size-2 rounded-full bg-line-strong" />
+        <span className="size-2 rounded-full bg-line-strong" />
+        <span className="size-2 rounded-full bg-line-strong" />
+        {url && <span className="label ml-3 truncate text-muted normal-case">{url}</span>}
       </div>
       {children}
     </div>

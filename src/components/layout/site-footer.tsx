@@ -1,101 +1,97 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
 import type { Locale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionaries";
-import { microappPath, pagePath } from "@/i18n/routes";
-import { site, socialLinks } from "@/data/site";
-import { isExternalUrl } from "@/lib/utils";
+import { getCopy } from "@/data/copy";
 import { getMicroapps } from "@/data/microapps";
-import { Container } from "@/components/shared/container";
-import { Logo } from "./logo";
-import { mainNav } from "./site-header";
+import { microappPath, pagePath } from "@/i18n/routes";
+import { shop, site, socialLinks } from "@/data/site";
+import { isExternalUrl } from "@/lib/utils";
+import { primaryNav } from "./site-header";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
-  const t = getDictionary(locale);
+  const c = getCopy(locale);
   // The site is exported as static HTML, so the year is the build year.
   const year = new Date().getFullYear();
-  const availableApps = getMicroapps(locale).filter((app) => app.status === "AVAILABLE");
+  const apps = getMicroapps(locale).filter((app) => app.status === "AVAILABLE");
+  const nav = [
+    ...primaryNav(locale).map((item) => ({ label: item.key === "contact" ? c.nav.contact : item.label, href: item.href })),
+    { label: c.nav.faq, href: pagePath("faq", locale) },
+  ];
+
+  const linkClass = "transition-opacity hover:opacity-60";
 
   return (
-    <footer className="border-t border-line bg-paper">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-        <div className="max-w-xs">
-          <Logo locale={locale} />
-          <p className="mt-4 text-sm leading-relaxed text-muted">{t.footer.tagline}</p>
-        </div>
+    <footer className="tone-dark sheet relative overflow-hidden">
+      <div className="wrap pt-20 sm:pt-28">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+          <p className="t-md max-w-xs text-ink-soft">{c.footer.tagline}</p>
 
-        <nav aria-label={t.footer.sections}>
-          <h2 className="text-sm font-semibold text-ink">{t.footer.navigation}</h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {[
-              ...mainNav(locale),
-              { label: t.nav.projects, href: pagePath("projects", locale) },
-              { label: t.nav.faq, href: pagePath("faq", locale) },
-            ].map((item) => (
-              <li key={item.href}>
-                {isExternalUrl(item.href) ? (
-                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-brand-700">
-                    {item.label}
-                    <span className="sr-only">{t.a11y.opensInNewTab}</span>
-                  </a>
-                ) : (
-                  <Link href={item.href} className="text-muted hover:text-brand-700">
+          <nav aria-label={c.a11y.footerNav}>
+            <h2 className="label mb-5 text-muted">/ {c.footer.navigate}</h2>
+            <ul className="space-y-2.5">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
                     {item.label}
                   </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div>
-          <h2 className="text-sm font-semibold text-ink">{t.footer.microapps}</h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {availableApps.map((app) => (
-              <li key={app.id}>
-                <Link href={microappPath(app.slug, locale)} className="text-muted hover:text-brand-700">
-                  {app.name}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href={pagePath("microapps", locale)} className="text-muted hover:text-brand-700">
-                {t.footer.allMicroapps}
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="text-sm font-semibold text-ink">{t.footer.contact}</h2>
-          <a
-            href={`mailto:${site.email}`}
-            className="mt-4 inline-flex items-center gap-2 text-sm font-medium break-all text-brand-700 hover:underline"
-          >
-            <Mail aria-hidden="true" className="size-4 shrink-0" />
-            {site.email}
-          </a>
-          {socialLinks.length > 0 && (
-            <ul className="mt-4 flex flex-wrap gap-3 text-sm">
-              {socialLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-brand-700">
-                    {link.label}
-                    <span className="sr-only">{t.a11y.opensInNewTab}</span>
-                  </a>
                 </li>
               ))}
             </ul>
-          )}
+          </nav>
+
+          <div>
+            <h2 className="label mb-5 text-muted">/ {c.footer.products}</h2>
+            <ul className="space-y-2.5">
+              {apps.map((app) => (
+                <li key={app.id}>
+                  <Link href={microappPath(app.slug, locale)} className={linkClass}>
+                    {app.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a href={shop.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {shop.name}
+                  <span className="sr-only">{c.a11y.newTab}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="label mb-5 text-muted">/ {c.footer.contact}</h2>
+            <a href={`mailto:${site.email}`} className="link-cta break-all normal-case">
+              {site.email}
+            </a>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+              {socialLinks.map((link) => (
+                <li key={link.href}>
+                  {isExternalUrl(link.href) ? (
+                    <a href={link.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} label`}>
+                      {link.label}
+                      <span className="sr-only">{c.a11y.newTab}</span>
+                    </a>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </Container>
-      <div className="border-t border-line">
-        <Container className="flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+
+        <p
+          aria-hidden="true"
+          className="mt-20 font-display text-[clamp(4.5rem,23.5vw,28rem)] leading-[0.78] font-medium tracking-[-0.07em] whitespace-nowrap text-ink select-none sm:mt-28"
+        >
+          Atajo<span className="text-volt">Lab</span>
+        </p>
+      </div>
+
+      <div className="wrap border-t border-line py-6">
+        <div className="label flex flex-col gap-2 text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} AtajoLab. {t.footer.madeIn}
+            © {year} AtajoLab · {c.footer.madeIn}
           </p>
           <p>atajolab.dev</p>
-        </Container>
+        </div>
       </div>
     </footer>
   );

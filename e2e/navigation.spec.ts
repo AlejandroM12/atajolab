@@ -1,50 +1,78 @@
 import { test, expect } from "./fixtures";
 
 const pages = {
-  es: ["/es/", "/es/microapps/", "/es/microapps/atajolab-qr/", "/es/soluciones/", "/es/proyectos/", "/es/proyectos/adhera/", "/es/contacto/", "/es/preguntas-frecuentes/"],
-  en: ["/en/", "/en/microapps/", "/en/microapps/atajolab-qr/", "/en/solutions/", "/en/projects/", "/en/projects/adhera/", "/en/contact/", "/en/faq/"],
+  es: [
+    "/es/",
+    "/es/proyectos/",
+    "/es/proyectos/adhera/",
+    "/es/proyectos/signaldesk/",
+    "/es/soluciones/",
+    "/es/soluciones/ia-y-automatizacion/",
+    "/es/microapps/",
+    "/es/microapps/atajolab-qr/",
+    "/es/estudio/",
+    "/es/contacto/",
+    "/es/preguntas-frecuentes/",
+  ],
+  en: [
+    "/en/",
+    "/en/projects/",
+    "/en/projects/adhera/",
+    "/en/projects/signaldesk/",
+    "/en/solutions/",
+    "/en/solutions/video-editing/",
+    "/en/microapps/",
+    "/en/microapps/atajolab-qr/",
+    "/en/studio/",
+    "/en/contact/",
+    "/en/faq/",
+  ],
 };
 
-for (const theme of ["light", "dark"] as const) {
-  for (const [locale, paths] of Object.entries(pages)) {
-    test(`every ${locale} page renders cleanly in ${theme} mode`, async ({ page, consoleErrors }) => {
-      await page.emulateMedia({ colorScheme: theme });
-      for (const path of paths) {
-        await page.goto(path);
-        await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-        expect(overflow, `horizontal overflow on ${path}`).toBeLessThanOrEqual(0);
-      }
-      expect(consoleErrors).toEqual([]);
-    });
-  }
+for (const [locale, paths] of Object.entries(pages)) {
+  test(`every ${locale} page renders cleanly, with one h1 and no horizontal overflow`, async ({ page, consoleErrors }) => {
+    for (const path of paths) {
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(200);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow, `horizontal overflow on ${path}`).toBeLessThanOrEqual(0);
+    }
+    expect(consoleErrors).toEqual([]);
+  });
 }
 
-test("desktop header navigation works in both languages", async ({ page, isMobile }) => {
+test("desktop header navigation works in both languages and marks the current section", async ({ page, isMobile }) => {
   test.skip(isMobile, "desktop navigation only");
   await page.goto("/es/");
-  await page.locator("header").getByRole("link", { name: "Servicios" }).click();
+  const nav = page.getByRole("navigation", { name: "Principal" });
+  await nav.getByRole("link", { name: "Servicios" }).click();
   await expect(page).toHaveURL(/\/es\/soluciones\/$/);
-  await expect(page.locator("header").getByRole("link", { name: "Servicios" })).toHaveAttribute("aria-current", "page");
+  await expect(nav.getByRole("link", { name: "Servicios" })).toHaveAttribute("aria-current", "page");
 
   await page.goto("/en/");
-  await page.locator("header").getByRole("link", { name: "Tools" }).click();
+  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Products" }).click();
   await expect(page).toHaveURL(/\/en\/microapps\/$/);
 });
 
-test("mobile menu opens, navigates and closes", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "mobile menu only");
+test("the full-screen menu opens, traps focus, closes with Escape and navigates", async ({ page }) => {
   await page.goto("/en/");
-  await page.getByRole("button", { name: "Open menu" }).click();
-  await page.locator("header").getByRole("link", { name: "Services" }).click();
-  await expect(page).toHaveURL(/\/en\/solutions\/$/);
-  await expect(page.getByRole("button", { name: "Open menu" })).toHaveAttribute("aria-expanded", "false");
-});
+  const button = page.getByRole("button", { name: "Menu" });
+  await button.click();
+  const dialog = page.getByRole("dialog", { name: "Main menu" });
+  await expect(dialog).toBeVisible();
+  await expect(page.getByRole("button", { name: /Close/ })).toBeFocused();
 
-test("contact page offers a real mailto link", async ({ page }) => {
-  await page.goto("/en/contact/");
-  const href = await page.getByRole("link", { name: "I need a custom solution" }).getAttribute("href");
-  expect(href).toMatch(/^mailto:atajolab\.tools@gmail\.com\?subject=Custom%20solution%20inquiry/);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(button).toBeFocused();
+
+  await button.click();
+  await page.getByRole("dialog", { name: "Main menu" }).getByRole("link", { name: "Services" }).click();
+  await expect(page).toHaveURL(/\/en\/solutions\/$/);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  expect(await page.evaluate(() => window.scrollY), "navigation lands at the top").toBe(0);
 });
 
 test("skip link is the first focusable element", async ({ page, isMobile }) => {

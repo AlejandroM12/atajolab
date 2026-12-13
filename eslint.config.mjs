@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone static assets (showreel, hero explorations and vendored three.js).
+    "public/**",
+    ".snapshots/**",
   ]),
 ]);
 

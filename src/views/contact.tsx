@@ -1,108 +1,106 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
-import { Mail, MessageSquareText } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getCopy } from "@/data/copy";
+import { getAreas } from "@/data/studio";
 import { pagePath, pagePaths } from "@/i18n/routes";
-import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
-import { ButtonLink } from "@/components/ui/button";
-import { Container } from "@/components/shared/container";
-import { PageHeader } from "@/components/shared/page-header";
-import { CopyEmailButton } from "@/components/shared/copy-email-button";
+import { site } from "@/data/site";
+import { PreviewStage } from "@/components/studio/preview-stage";
+import { getHomeCopy } from "@/data/home-copy";
+import { PageHero } from "@/components/studio/page-hero";
+import { areaThemes } from "@/lib/themes";
+import { ContactForm } from "@/components/studio/contact-form";
 
 export function contactMetadata(locale: Locale): Metadata {
-  const t = getDictionary(locale).contact;
-  return pageMetadata({
-    locale,
-    title: t.metaTitle,
-    description: t.metaDescription(site.email),
-    paths: pagePaths("contact"),
-  });
+  const t = getCopy(locale).contact;
+  return pageMetadata({ locale, title: t.metaTitle, description: t.metaDescription, paths: pagePaths("contact") });
 }
 
 export function ContactView({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
-  const t = dict.contact;
-  const mailto = (subject: string, body: string[]) =>
-    `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.join("\n"))}`;
+  const c = getCopy(locale);
+  const t = c.contact;
+  const areas = [
+    ...getAreas(locale).map((a) => ({ id: a.id, label: a.title, brief: a.brief })),
+    { id: "otro", label: t.other, brief: "" },
+  ];
+  const whatsapp = site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
 
   return (
     <>
-      <PageHeader
+      <PageHero
         eyebrow={t.eyebrow}
-        title={t.title}
-        description={t.description}
+        lines={[t.title]}
+        dim={t.titleLine2}
+        lead={t.lead}
+        theme={areaThemes.diseno}
+        aside={<PreviewStage copy={getHomeCopy(locale)} only="ia" />}
         breadcrumbs={{
           label: dict.a11y.breadcrumb,
-          items: [{ label: dict.nav.home, href: pagePath("home", locale) }, { label: dict.nav.contact }],
+          items: [{ label: dict.nav.home, href: pagePath("home", locale) }, { label: c.nav.contact }],
         }}
       />
 
-      <section aria-label={t.sectionLabel} className="py-14 sm:py-20">
-        <Container className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
-          <div className="rounded-3xl border border-line bg-card p-6 shadow-card sm:p-10">
-            <span className="flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
-              <Mail aria-hidden="true" className="size-6" />
-            </span>
-            <h2 className="mt-6 text-2xl font-semibold text-ink">{t.emailHeading}</h2>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-2 block font-display text-xl font-semibold break-all text-brand-700 hover:underline sm:text-2xl"
-            >
-              {site.email}
-            </a>
-            <p className="mt-4 leading-relaxed text-muted">{t.emailHelp}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink
-                href={mailto(t.customSubject, t.customBody)}
-                locale={locale}
-                size="lg"
-                icon={<Mail aria-hidden="true" className="size-4" />}
-              >
-                {t.customLabel}
-              </ButtonLink>
-              <ButtonLink href={mailto(t.toolSubject, t.toolBody)} locale={locale} size="lg" variant="secondary">
-                {t.toolLabel}
-              </ButtonLink>
-            </div>
-            <div className="mt-3">
-              <CopyEmailButton email={site.email} labels={{ copy: t.copy, copied: t.copied, error: t.copyError }} />
-            </div>
-          </div>
+      <section aria-label={t.eyebrow} className="tone-paper sheet py-20 sm:py-32">
+        <div className="wrap grid gap-16 lg:grid-cols-[1.3fr_0.7fr] lg:gap-24">
+          <Suspense fallback={<div aria-hidden="true" className="min-h-[44rem] sm:min-h-[38rem]" />}>
+            <ContactForm
+              email={site.email}
+              areas={areas}
+              labels={{
+                area: t.areaLabel,
+                name: t.nameLabel,
+                email: t.emailLabel,
+                message: t.messageLabel,
+                placeholder: t.messagePlaceholder,
+                send: t.send,
+                hint: t.sendHint,
+                copy: t.copy,
+                copied: t.copied,
+                required: t.required,
+                subjectPrefix: t.subjectPrefix,
+                greeting: t.greeting,
+                replyTo: t.replyTo,
+              }}
+            />
+          </Suspense>
 
-          <div className="rounded-3xl border border-line bg-surface p-6 sm:p-10">
-            <span className="flex size-12 items-center justify-center rounded-xl bg-card text-brand-700 ring-1 ring-line">
-              <MessageSquareText aria-hidden="true" className="size-6" />
-            </span>
-            <h2 className="mt-6 text-2xl font-semibold text-ink">{t.tipsTitle}</h2>
-            <p className="mt-2 leading-relaxed text-muted">{t.tipsIntro}</p>
-            <ul className="mt-6 space-y-4">
-              {t.tips.map((tip, index) => (
-                <li key={tip.title} className="flex gap-4">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-card font-display text-sm font-semibold text-brand-700 ring-1 ring-line">
-                    {index + 1}
-                  </span>
-                  <span>
-                    <span className="block font-semibold text-ink">{tip.title}</span>
-                    <span className="text-muted">{tip.text}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 border-t border-line pt-6">
-              <h3 className="font-semibold text-ink">{t.nextTitle}</h3>
-              <p className="mt-1.5 leading-relaxed text-muted">{t.nextText}</p>
+          <aside className="space-y-14">
+            <div>
+              <h2 className="label mb-4 text-muted">/ {t.emailTitle}</h2>
+              <a href={`mailto:${site.email}`} className="t-md break-all underline decoration-volt decoration-2 underline-offset-[6px]">
+                {site.email}
+              </a>
+              {whatsapp && (
+                <p className="mt-6">
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="link-cta">
+                    {t.whatsapp} <span aria-hidden="true">↗</span>
+                    <span className="sr-only">{c.a11y.newTab}</span>
+                  </a>
+                </p>
+              )}
             </div>
-            <p className="mt-6 text-sm leading-relaxed text-muted">
-              {t.faqBefore}{" "}
-              <Link href={pagePath("faq", locale)} className="font-semibold text-brand-700 hover:underline">
-                {t.faqLink}
+            <div>
+              <h2 className="label mb-5 text-muted">/ {t.nextTitle}</h2>
+              <ol className="space-y-5">
+                {t.next.map((step, i) => (
+                  <li key={step} className="flex gap-5">
+                    <span className="label shrink-0 pt-1 text-muted">({String(i + 1).padStart(2, "0")})</span>
+                    <span className="text-lg leading-snug">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p>
+              <Link href={pagePath("faq", locale)} className="link-cta">
+                {t.faq} <span aria-hidden="true">→</span>
               </Link>
-              .
             </p>
-          </div>
-        </Container>
+          </aside>
+        </div>
       </section>
     </>
   );

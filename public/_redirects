@@ -14,3 +14,9 @@
 /en/microapps/quote-generator/  /en/microapps/atajolab-presupuestos/  301
 /es/microapps/generador-presupuestos  /es/microapps/atajolab-presupuestos/  301
 /en/microapps/quote-generator  /en/microapps/atajolab-presupuestos/  301
+
+# LegalAI is no longer part of the public site: the old pages go to the portfolio.
+/es/proyectos/legalai/  /es/proyectos/  301
+/en/projects/legalai/  /en/projects/  301
+/es/proyectos/legalai  /es/proyectos/  301
+/en/projects/legalai  /en/projects/  301

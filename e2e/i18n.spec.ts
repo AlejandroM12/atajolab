@@ -1,6 +1,15 @@
+import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
 
-const languageNav = (lang: "Idioma" | "Language") => `nav[aria-label="${lang}"]`;
+/**
+ * Header switcher on desktop; on phones the switcher lives in the full-screen menu.
+ * Only the visible, non-hidden navigation is returned by role queries.
+ */
+async function switchLanguage(page: Page, label: "Idioma" | "Language", target: "English" | "Español") {
+  const visible = await page.getByRole("navigation", { name: label }).count();
+  if (visible === 0) await page.getByRole("button", { name: /^(Menú|Menu)$/ }).click();
+  await page.getByRole("navigation", { name: label }).getByRole("link", { name: target }).click();
+}
 
 test("the root forwards to the Spanish home", async ({ page, consoleErrors }) => {
   await page.goto("/");
@@ -11,39 +20,49 @@ test("the root forwards to the Spanish home", async ({ page, consoleErrors }) =>
 
 test("switching language keeps the section", async ({ page, consoleErrors }) => {
   await page.goto("/es/soluciones/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Creamos la solución que necesitás");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Servicios.");
 
-  await page.locator(languageNav("Idioma")).getByRole("link", { name: "English" }).click();
+  await switchLanguage(page, "Idioma", "English");
   await expect(page).toHaveURL(/\/en\/solutions\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("We build the solution you need");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Services.");
 
-  await page.locator(languageNav("Language")).getByRole("link", { name: "Español" }).click();
+  await switchLanguage(page, "Language", "Español");
   await expect(page).toHaveURL(/\/es\/soluciones\/$/);
   expect(consoleErrors).toEqual([]);
+});
+
+test("a service area and a project map to their translation", async ({ page }) => {
+  await page.goto("/es/soluciones/edicion-audiovisual/");
+  await switchLanguage(page, "Idioma", "English");
+  await expect(page).toHaveURL(/\/en\/solutions\/video-editing\/$/);
+
+  await page.goto("/es/proyectos/signaldesk/");
+  await switchLanguage(page, "Idioma", "English");
+  await expect(page).toHaveURL(/\/en\/projects\/signaldesk\/$/);
 });
 
 test("localized microapp slugs map to each other", async ({ page }) => {
   await page.goto("/es/microapps/agendia/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Que tus clientes reserven turno online");
-  await page.locator(languageNav("Idioma")).getByRole("link", { name: "English" }).click();
+  await switchLanguage(page, "Idioma", "English");
   await expect(page).toHaveURL(/\/en\/microapps\/agendia\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Let your clients book appointments online");
-  await expect(page.getByText("Available").first()).toBeVisible();
 });
 
 test("catalog filters survive the language switch", async ({ page }) => {
   await page.goto("/es/microapps/?categoria=finanzas");
   await expect(page.locator("main ul.grid > li")).toHaveCount(2);
-  await page.locator(languageNav("Idioma")).getByRole("link", { name: "English" }).click();
+  await switchLanguage(page, "Idioma", "English");
   await expect(page).toHaveURL(/\/en\/microapps\/\?category=finance$/);
   await expect(page.locator("main ul.grid > li")).toHaveCount(2);
   await expect(page.getByRole("radio", { name: /Costs & pricing/ })).toBeChecked();
 });
 
-test("the current language is marked in the switcher", async ({ page }) => {
+test("the current language is marked in the switcher", async ({ page, isMobile }) => {
   await page.goto("/en/");
-  const nav = page.locator(languageNav("Language"));
+  if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
+  const nav = page.getByRole("navigation", { name: "Language" });
   await expect(nav.getByRole("link", { name: "English" })).toHaveAttribute("aria-current", "true");
   await expect(nav.getByRole("link", { name: "Español" })).toHaveAttribute("href", "/es/");
 });

@@ -4,6 +4,8 @@ export const site = {
   name: "AtajoLab",
   url: "https://atajolab.dev",
   email: "atajolab.tools@gmail.com",
+  /** International format without symbols (e.g. "5491112345678"). Empty until the number is confirmed: the UI hides WhatsApp. */
+  whatsapp: "",
 } as const;
 
 /**
@@ -20,4 +22,7 @@ export const shop = {
  * Social profiles. Leave empty until each URL is confirmed:
  * the footer only renders the ones listed here.
  */
-export const socialLinks: NavItem[] = [];
+export const socialLinks: NavItem[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/morelalejandro/" },
+  { label: "GitHub", href: "https://github.com/AlejandroM12" },
+];

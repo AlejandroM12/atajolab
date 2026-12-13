@@ -86,7 +86,7 @@ export function MicroappDetailView({ slug, locale }: { slug: string; locale: Loc
     <>
       {structuredData && <JsonLd data={structuredData} />}
       {faqItems && <JsonLd data={faqData(app.faq ?? [])} />}
-      <header className="relative overflow-hidden border-b border-line bg-paper">
+      <header className="relative overflow-hidden bg-[#dfe8c9]">
         <div aria-hidden="true" className="bg-grid mask-fade absolute inset-0 opacity-70" />
         <Container className="relative grid gap-10 py-10 sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:py-16">
           <div>
@@ -110,7 +110,7 @@ export function MicroappDetailView({ slug, locale }: { slug: string; locale: Loc
               </Link>
             </div>
             <p className="mt-5 text-base font-semibold text-brand-700">{app.name}</p>
-            <h1 className="mt-1.5 text-[2.1rem] leading-[1.1] font-semibold text-ink sm:text-5xl">{app.headline}</h1>
+            <h1 className="mt-2 font-display text-[clamp(2.2rem,4.6vw,4.2rem)] leading-[0.98] font-medium tracking-[-0.04em] text-ink">{app.headline}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{app.shortDescription}</p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
