@@ -5,12 +5,12 @@ export type BadgeTone = "neutral" | "brand" | "success" | "amber" | "muted" | "i
 
 const tones: Record<BadgeTone, string> = {
   neutral: "border-line bg-card text-ink-soft",
-  brand: "border-brand-200 bg-brand-50 text-brand-800",
+  brand: "border-volt/60 bg-volt/15 text-ink",
   success:
     "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800/70 dark:bg-emerald-950 dark:text-emerald-200",
   amber: "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-800/70 dark:bg-amber-950 dark:text-amber-200",
   muted: "border-line bg-surface text-muted",
-  inverted: "border-white/20 bg-white/10 text-white",
+  inverted: "border-white/25 bg-white/10 text-white",
 };
 
 const dots: Record<BadgeTone, string> = {
@@ -34,7 +34,7 @@ export function Badge({ children, tone = "neutral", dot = false, icon, className
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold leading-5",
+        "label inline-flex items-center gap-1.5 border px-2 py-0.5 text-[0.68rem] leading-5",
         tones[tone],
         className,
       )}

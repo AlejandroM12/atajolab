@@ -118,18 +118,18 @@ export const projectSources: ProjectSource[] = [
       es: [
         "La demo pública simula una conversación de WhatsApp desde el navegador. No está conectada a WhatsApp.",
         "Todos los nombres y datos que aparecen en la demo y en estas capturas son ficticios.",
-        "Adhera es un proyecto propio de AtajoLab, creado como demostración. No es una implementación para un cliente ni un producto a la venta.",
+        "Adhera es una demostración creada por AtajoLab. No es una implementación para un cliente ni un producto a la venta.",
       ],
       en: [
         "The public demo simulates a WhatsApp conversation in the browser. It is not connected to WhatsApp.",
         "All names and data shown in the demo and in these screenshots are fictional.",
-        "Adhera is an AtajoLab project built as a demonstration. It is not an implementation for a client or a product for sale.",
+        "Adhera is a demonstration created by AtajoLab. It is not an implementation for a client or a product for sale.",
       ],
     },
     featured: true,
     seoDescription: {
-      es: "Demo funcional: Adhera, un proyecto propio de AtajoLab para gestionar preentrevistas de afiliación, con un panel para asesores.",
-      en: "Working demo: Adhera, an AtajoLab project for managing membership pre-interviews, with a dashboard for advisors.",
+      es: "Demo funcional: Adhera, una plataforma para gestionar preentrevistas de afiliación, con un panel para asesores.",
+      en: "Working demo: Adhera, a platform for managing membership pre-interviews, with a dashboard for advisors.",
     },
   },
   {
@@ -138,8 +138,8 @@ export const projectSources: ProjectSource[] = [
     name: "AtajoLab QR",
     kind: "OWN_PRODUCT",
     summary: {
-      es: "Producto propio: un generador web de códigos QR con diseño listo para imprimir o publicar.",
-      en: "Our own product: a web generator of QR codes with a design ready to print or post.",
+      es: "Generador web de códigos QR con diseño listo para imprimir o publicar.",
+      en: "Web generator of QR codes with a design ready to print or post.",
     },
     description: {
       es: "AtajoLab QR es la primera herramienta de AtajoLab: sirve para armar códigos QR con diseño que llevan a un enlace, las redes, WhatsApp, el menú, el Wi-Fi o las reseñas y la ubicación de un negocio en Google.",
@@ -200,6 +200,100 @@ export const projectSources: ProjectSource[] = [
     seoDescription: {
       es: "Caso de estudio: AtajoLab QR, generador web de códigos QR con diseño listo para imprimir o publicar.",
       en: "Case study: AtajoLab QR, a web generator of QR codes with a design ready to print or post.",
+    },
+  },
+  {
+    id: "signaldesk",
+    slug: { es: "signaldesk", en: "signaldesk" },
+    name: "SignalDesk",
+    kind: "PERSONAL",
+    summary: {
+      es: "Consola de incidentes que correlaciona eventos de error y genera hipótesis de diagnóstico acotadas a evidencia real.",
+      en: "An incident console that correlates error events and generates diagnostic hypotheses bound to real evidence.",
+    },
+    description: {
+      es: "SignalDesk es un MVP full stack que recibe eventos de error sintéticos, los agrupa en incidentes abiertos y ayuda a investigarlos. El análisis asistido solo puede citar eventos que pertenecen al incidente.",
+      en: "SignalDesk is a full stack MVP that ingests synthetic error events, groups them into open incidents and helps investigate them. Assisted analysis can only cite events that belong to the incident.",
+    },
+    sections: {
+      es: [
+        {
+          title: "El punto de partida",
+          paragraphs: [
+            "El ruido operativo casi nunca llega como un incidente limpio: el mismo timeout se dispara muchas veces, las ediciones compiten entre sí y un asistente que inventa identificadores es peor que ninguno.",
+          ],
+        },
+        {
+          title: "La propuesta",
+          paragraphs: [
+            "Un circuito chico y verificable: ingesta con validación y deduplicación, investigación con bloqueo optimista e historial de actividad, y análisis cuya salida estructurada se valida contra los eventos reales del incidente antes de guardarse.",
+            "La demo pública es de lectura: las escrituras y las métricas internas están bloqueadas desde el servidor, y el análisis usa reglas deterministas locales, sin llamar a ningún modelo externo.",
+          ],
+        },
+      ],
+      en: [
+        {
+          title: "The starting point",
+          paragraphs: [
+            "Operational noise rarely arrives as a clean incident: the same timeout fires many times, edits race each other, and an assistant that invents event IDs is worse than none.",
+          ],
+        },
+        {
+          title: "The approach",
+          paragraphs: [
+            "A small, verifiable loop: ingestion with validation and deduplication, investigation with optimistic locking and an activity history, and analysis whose structured output is validated against the incident's real events before it is stored.",
+            "The public demo is read-mostly: writes and internal metrics are blocked server-side, and analysis uses local deterministic rules, with no external model call.",
+          ],
+        },
+      ],
+    },
+    features: {
+      es: [
+        "Lista paginada de incidentes con filtros por estado, severidad, servicio y equipo.",
+        "Detalle con eventos en orden cronológico e historial de actividad.",
+        "Ingesta con validación, correlación por ventana de tiempo y rechazo de duplicados.",
+        "Análisis asistido con evidencia limitada a los eventos del incidente.",
+        "Endpoints de salud y métricas de proceso.",
+      ],
+      en: [
+        "Paginated incident list with status, severity, service and team filters.",
+        "Detail view with chronological events and activity history.",
+        "Ingestion with validation, time-window correlation and duplicate rejection.",
+        "Assisted analysis with evidence limited to the incident's events.",
+        "Health endpoints and process metrics.",
+      ],
+    },
+    stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma"],
+    images: [
+      {
+        src: "/images/projects/signaldesk/dashboard.webp",
+        width: 1024,
+        height: 490,
+        alt: {
+          es: "Panel de incidentes de SignalDesk con incidentes abiertos, totales por estado y filtros.",
+          en: "SignalDesk incident dashboard with open incidents, totals by status and filters.",
+        },
+        caption: { es: "Panel de incidentes.", en: "Incident dashboard." },
+      },
+    ],
+    links: [
+      {
+        label: { es: "Ver la demo", en: "View the demo" },
+        href: "https://signaldesk-pearl.vercel.app",
+        note: {
+          es: "La API corre en un plan gratuito que se suspende sin visitas: la primera carga puede tardar.",
+          en: "The API runs on a free tier that sleeps when idle: the first load can be slow.",
+        },
+      },
+    ],
+    disclaimers: {
+      es: ["Todos los eventos de la demo son sintéticos.", "SignalDesk es una demostración de portfolio. No es una implementación para un cliente ni un producto a la venta."],
+      en: ["All events in the demo are synthetic.", "SignalDesk is a portfolio demonstration. It is not a client implementation or a product for sale."],
+    },
+    featured: false,
+    seoDescription: {
+      es: "SignalDesk, una consola de incidentes con análisis asistido verificable. Demo pública.",
+      en: "SignalDesk, an incident console with verifiable assisted analysis. Public demo.",
     },
   },
 ];

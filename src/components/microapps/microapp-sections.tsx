@@ -89,7 +89,7 @@ export function FormatsSection({ formats, host }: { formats: MicroappFormats; ho
                     <span className="block font-semibold text-ink">{item.name}</span>
                     <span className="block text-sm text-muted">{item.use}</span>
                   </span>
-                  <span className="shrink-0 font-mono text-sm text-ink-soft tabular-nums">{item.size}</span>
+                  <span className="shrink-0 font-semibold text-sm text-ink-soft tabular-nums">{item.size}</span>
                 </li>
               ))}
             </ul>

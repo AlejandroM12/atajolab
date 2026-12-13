@@ -1,6 +1,13 @@
 import { test, expect } from "./fixtures";
 
+import type { Page } from "@playwright/test";
+
 const cards = "main ul.grid > li";
+
+/** Topics are chips: click the visible label, like a visitor would. */
+async function chooseTopic(page: Page, name: string | RegExp) {
+  await page.getByRole("group").locator("label", { hasText: name }).click();
+}
 
 test("Spanish search and topics update the list and the URL", async ({ page, consoleErrors }) => {
   await page.goto("/es/microapps/");
@@ -11,12 +18,12 @@ test("Spanish search and topics update the list and the URL", async ({ page, con
   await expect(page.locator(cards)).toHaveCount(2);
 
   await page.getByLabel("Buscar herramientas").fill("");
-  await page.getByRole("radio", { name: "Gestión de turnos y reservas online" }).check({ force: true });
+  await chooseTopic(page, "Gestión de turnos y reservas online");
   await expect(page).toHaveURL(/\?categoria=gestion$/);
   await expect(page.locator(cards)).toHaveCount(1);
   await expect(page.locator(cards).first()).toContainText("Agendia");
 
-  await page.getByRole("radio", { name: "Todas" }).check({ force: true });
+  await chooseTopic(page, "Todas");
   await expect(page).toHaveURL(/\/es\/microapps\/$/);
   await expect(page.locator(cards)).toHaveCount(5);
   expect(consoleErrors).toEqual([]);
@@ -24,7 +31,7 @@ test("Spanish search and topics update the list and the URL", async ({ page, con
 
 test("English search and topic combine, and the empty state leads back to every tool", async ({ page }) => {
   await page.goto("/en/microapps/");
-  await page.getByRole("radio", { name: "Costs & pricing" }).check({ force: true });
+  await chooseTopic(page, "Costs & pricing");
   await expect(page).toHaveURL(/\?category=finance$/);
   await expect(page.locator(cards)).toHaveCount(2);
 
@@ -76,7 +83,7 @@ test("on a phone the topics scroll sideways without widening the page", async ({
   expect(pageOverflow).toBeLessThanOrEqual(0);
 
   // The last chip is off screen at first and still reachable.
-  await page.getByRole("radio", { name: "Gestión de turnos y reservas online" }).check({ force: true });
+  await chooseTopic(page, "Gestión de turnos y reservas online");
   await expect(page.locator(cards)).toHaveCount(1);
 });
 

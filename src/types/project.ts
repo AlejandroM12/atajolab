@@ -1,7 +1,7 @@
 import type { Localized } from "../i18n/config";
 import type { MicroappImage, MicroappImageSource } from "./microapp";
 
-export type ProjectKind = "CUSTOM_DEVELOPMENT" | "OWN_PRODUCT";
+export type ProjectKind = "CUSTOM_DEVELOPMENT" | "OWN_PRODUCT" | "PERSONAL";
 
 export interface ProjectLink {
   label: string;

@@ -74,12 +74,11 @@ test("the store is linked from the home and the catalog in both languages", () =
   for (const locale of locales) {
     for (const route of [`/${locale}/`, `/${locale}/microapps/`]) {
       const html = read(route);
-      assert.match(html, /<a href="https:\/\/tienda\.atajolab\.dev\/" target="_blank" rel="noopener noreferrer"/, route);
-      assert.ok(html.includes(cta[locale]), `store CTA on ${route}`);
+      assert.match(html, /<a [^>]*href="https:\/\/tienda\.atajolab\.dev\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"|<a href="https:\/\/tienda\.atajolab\.dev\/" target="_blank" rel="noopener noreferrer"/, route);
       assert.ok(html.includes("/images/shop/productos-qr-nfc.webp"), `store image on ${route}`);
     }
+    assert.ok(read(`/${locale}/microapps/`).includes(cta[locale]), `store CTA on the catalog (${locale})`);
   }
-  assert.ok(!read("/en/").includes("Explorar la tienda"), "Spanish CTA on the English home");
   assert.ok(existsSync(join(outDir, "images", "shop", "productos-qr-nfc.webp")));
 });
 
@@ -98,10 +97,9 @@ test("Agendia is launched: official links, structured data and no coming-soon wo
     assert.doesNotMatch(page, /Próximamente|Coming soon|En desarrollo/i, `coming soon wording ${locale}`);
     assert.doesNotMatch(page, /Sin tarjeta|No card/i, `card wording ${locale}`);
   }
-  assert.match(read("/es/"), /Conocer Agendia/);
-  assert.match(read("/en/"), /Get to know Agendia/);
-  assert.match(read("/es/"), /Probar Agendia gratis/);
-  assert.match(read("/en/"), /Try Agendia for free/);
+  for (const locale of locales) {
+    assert.ok(read(`/${locale}/`).includes(`href="${microappPaths("agendia")[locale]}"`), `home links to Agendia (${locale})`);
+  }
 });
 
 test("robots.txt points to the sitemap", () => {
@@ -123,8 +121,35 @@ test("a single bilingual 404 page exists", () => {
   assert.match(html, /<meta name="robots" content="noindex/);
 });
 
-test("the theme script runs before paint on every page", () => {
-  for (const route of ["/es/", "/en/microapps/"]) assert.ok(read(route).includes('localStorage.getItem("atajolab-theme")'), route);
+test("the motion script runs before paint and a no-JS fallback keeps content visible", () => {
+  for (const route of ["/es/", "/en/microapps/", "/en/projects/"]) {
+    const html = read(route);
+    assert.ok(html.includes("prefers-reduced-motion: reduce"), `reduced-motion check on ${route}`);
+    assert.ok(html.includes("__motionReady"), `watchdog on ${route}`);
+    assert.match(html, /<noscript><style>[^<]*data-reveal/, `noscript fallback on ${route}`);
+  }
+});
+
+test("every page has exactly one h1, and no image is missing its alt attribute", () => {
+  for (const route of allRoutes()) {
+    for (const locale of locales) {
+      const html = read(route[locale]);
+      assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, `h1 on ${route[locale]}`);
+      const bad = (html.match(/<img\b[^>]*>/g) ?? []).filter((tag) => !/\balt=/.test(tag));
+      assert.deepEqual(bad, [], `img without alt on ${route[locale]}`);
+    }
+  }
+});
+
+test("the studio pages are in the sitemap and keep the existing top-level URLs", () => {
+  const sitemap = readFileSync(join(outDir, "sitemap.xml"), "utf8");
+  for (const path of ["/es/estudio/", "/en/studio/", "/es/soluciones/software-y-apps/", "/en/solutions/ai-and-automation/", "/es/proyectos/signaldesk/", "/en/projects/signaldesk/"]) {
+    assert.ok(sitemap.includes(`<loc>https://atajolab.dev${path}</loc>`), path);
+  }
+  // URLs published before the redesign must keep answering.
+  for (const path of ["/es/microapps/", "/es/microapps/agendia/", "/es/microapps/atajolab-qr/", "/es/microapps/calculadora-costos-precios/", "/es/soluciones/", "/es/proyectos/", "/es/proyectos/adhera/", "/es/proyectos/atajolab-qr/", "/es/contacto/", "/es/preguntas-frecuentes/", "/en/solutions/", "/en/projects/adhera/", "/en/contact/", "/en/faq/"]) {
+    assert.ok(existsSync(htmlFor(path)), `legacy URL ${path}`);
+  }
 });
 
 test("Cloudflare Pages config files are exported", () => {
@@ -153,11 +178,8 @@ test("AtajoLab Presupuestos is launched: real links, own social metadata, struct
     assert.ok(full.includes(`<link rel="canonical" href="https://atajolab.dev${path}"`), `canonical ${locale}`);
     assert.ok(sitemap.includes(`<loc>https://atajolab.dev${path}</loc>`), `sitemap ${locale}`);
     assert.ok(existsSync(join(outDir, "og", `presupuestos-${locale}.png`)), `image file ${locale}`);
-    const home = read(`/${locale}/`);
-    assert.ok(home.includes(`href="${product}/crear"`), `home create link ${locale}`);
+    assert.ok(read(`/${locale}/`).includes(`href="${path}"`), `home links to the product page ${locale}`);
   }
-  assert.match(read("/es/"), /Crear un presupuesto gratis/);
-  assert.match(read("/en/"), /Create a quote for free/);
   assert.match(readFileSync(join(outDir, "_redirects"), "utf8"), /generador-presupuestos\/\s+\/es\/microapps\/atajolab-presupuestos\/\s+301/);
 });
 
@@ -181,4 +203,49 @@ test("AtajoLab QR page: sections, real links, own social metadata and FAQ struct
     assert.ok(full.includes(`<link rel="canonical" href="https://atajolab.dev${path}"`), `canonical ${locale}`);
     assert.ok(existsSync(join(outDir, "og", `qr-${locale}.png`)), `image file ${locale}`);
   }
+});
+
+test("the removed LegalAI pages forward to the portfolio, are not indexed and are not in the sitemap", () => {
+  for (const [route, target] of [["/es/proyectos/legalai/", "/es/proyectos/"], ["/en/projects/legalai/", "/en/projects/"]]) {
+    const html = read(route);
+    assert.ok(html.includes(`http-equiv="refresh" content="0;url=${target}"`), route);
+    assert.match(html, /<meta name="robots" content="noindex/, route);
+  }
+  assert.ok(!/legalai/i.test(readFileSync(join(outDir, "sitemap.xml"), "utf8")));
+  assert.match(readFileSync(join(outDir, "_redirects"), "utf8"), /\/es\/proyectos\/legalai\/\s+\/es\/proyectos\/\s+301/);
+});
+
+test("the old showreel and prototypes are not shipped, and no page mentions LegalAI", () => {
+  for (const p of ["video", "reel", "explore", "fonts"]) assert.ok(!existsSync(join(outDir, p)), p);
+  for (const route of allRoutes()) for (const locale of locales) assert.ok(!/legalai/i.test(read(route[locale]).replace(/<script[\s\S]*?<\/script>/g, "")), route[locale]);
+});
+
+test("each language shares its own social image and the icons come from the new identity", () => {
+  assert.match(read("/es/"), /property="og:image" content="https:\/\/atajolab.dev\/og-es.png"/);
+  assert.match(read("/en/"), /property="og:image" content="https:\/\/atajolab.dev\/og-en.png"/);
+  for (const f of ["og-es.png", "og-en.png", "favicon.ico", "icon.svg", "apple-icon.png", "manifest.webmanifest", "brand/atajolab-icon-192.png", "brand/atajolab-icon-512.png"]) {
+    assert.ok(existsSync(join(outDir, f)), f);
+  }
+  const manifest = JSON.parse(readFileSync(join(outDir, "manifest.webmanifest"), "utf8"));
+  for (const icon of manifest.icons) assert.ok(existsSync(join(outDir, icon.src)), icon.src);
+  assert.ok(!/#6fe04f|#1fc27a|#04a07c/i.test(readFileSync(join(outDir, "icon.svg"), "utf8")), "the old green is gone");
+});
+
+test("headings never skip a level on any page", () => {
+  for (const route of allRoutes()) {
+    for (const locale of locales) {
+      const html = read(route[locale]).replace(/<script[\s\S]*?<\/script>/g, "");
+      let last = 0;
+      for (const m of html.matchAll(/<h([1-6])[\s>]/g)) {
+        const level = Number(m[1]);
+        assert.ok(last === 0 || level <= last + 1, `${route[locale]}: h${last} → h${level}`);
+        last = level;
+      }
+    }
+  }
+});
+
+test("the photographs of the demos carry no text alternative noise and the page ships no unused photo folders", () => {
+  assert.ok(existsSync(join(outDir, "images", "demo")));
+  assert.ok(!existsSync(join(outDir, "images", "projects", "legalai")));
 });

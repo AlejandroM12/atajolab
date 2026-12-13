@@ -4,7 +4,6 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { pagePath } from "@/i18n/routes";
 import { fontVariables } from "@/lib/fonts";
 import { LogoMark } from "@/components/layout/logo";
-import { ThemeScript } from "@/components/theme/theme-script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,10 +18,8 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <html lang={htmlLang.es} className={`${fontVariables} h-full antialiased`} suppressHydrationWarning>
-      <head>
-        <ThemeScript />
-      </head>
-      <body className="flex min-h-full flex-col">
+      <head />
+      <body className="tone-dark flex min-h-full flex-col">
         <main className="relative flex flex-1 items-center overflow-hidden">
           <div aria-hidden="true" className="bg-grid mask-fade absolute inset-0" />
           <div className="relative mx-auto w-full max-w-4xl px-4 py-20 sm:px-6">
@@ -37,7 +34,7 @@ export default function GlobalNotFound() {
                   <section
                     key={locale}
                     lang={htmlLang[locale]}
-                    className="rounded-2xl border border-line bg-card p-6 text-center shadow-card sm:p-8"
+                    className="border border-line bg-card p-6 text-center sm:p-8"
                   >
                     {locale === "es" ? (
                       <h1 className="text-2xl font-semibold text-ink">{t.title}</h1>
@@ -48,7 +45,7 @@ export default function GlobalNotFound() {
                     <div className="mt-6 flex flex-col items-center gap-2">
                       <a
                         href={pagePath("home", locale)}
-                        className="inline-flex h-11 items-center rounded-full bg-brand-600 px-5 font-semibold text-on-brand hover:bg-brand-700"
+                        className="inline-flex h-11 items-center bg-volt px-5 font-semibold text-on-volt hover:opacity-90"
                       >
                         {t.home}
                       </a>

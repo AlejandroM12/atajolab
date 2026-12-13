@@ -10,13 +10,13 @@ export interface Crumb {
 export function Breadcrumbs({ items, label, className }: { items: Crumb[]; label: string; className?: string }) {
   return (
     <nav aria-label={label} className={className}>
-      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
+      <ol className="label flex flex-wrap items-center gap-1.5 text-muted">
         {items.map((item, index) => {
           const last = index === items.length - 1;
           return (
             <li key={item.label} className="flex items-center gap-1.5">
               {item.href && !last ? (
-                <Link href={item.href} className="rounded hover:text-brand-700 hover:underline">
+                <Link href={item.href} className="hover:text-ink">
                   {item.label}
                 </Link>
               ) : (

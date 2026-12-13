@@ -8,7 +8,7 @@ export function absoluteUrl(path = "/"): string {
 }
 
 export function ogImage(locale: Locale) {
-  return { url: "/og.png", width: 1200, height: 630, alt: getDictionary(locale).meta.ogImageAlt };
+  return { url: locale === "en" ? "/og-en.png" : "/og-es.png", width: 1200, height: 630, alt: getDictionary(locale).meta.ogImageAlt };
 }
 
 /** hreflang map: one entry per language plus x-default (Spanish). */

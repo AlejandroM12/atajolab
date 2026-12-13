@@ -45,11 +45,11 @@ export function Logo({ locale, className }: LogoProps) {
   return (
     <Link
       href={pagePath("home", locale)}
-      className={cn("inline-flex items-center gap-2 rounded-lg", className)}
+      className={cn("inline-flex items-center gap-2.5", className)}
       aria-label={getDictionary(locale).a11y.logoHome}
     >
-      <LogoMark />
-      <span className="font-display text-lg font-bold tracking-tight text-ink max-[359px]:sr-only">
+      <LogoMark className="h-7" />
+      <span className="font-display text-xl font-semibold tracking-[-0.04em] text-ink max-[359px]:sr-only">
         Atajo<span className="text-logo-accent">Lab</span>
       </span>
     </Link>

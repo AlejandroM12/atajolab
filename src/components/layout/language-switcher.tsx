@@ -41,7 +41,7 @@ export function LanguageSwitcher({ locale, routes, catalogPaths, homePaths, labe
 
   return (
     <nav aria-label={label}>
-      <ul className="flex items-center rounded-full border border-line bg-card p-0.5">
+      <ul className="label flex items-center gap-1">
         {locales.map((target) => {
           const current = target === locale;
           const href = current ? pathname : findAlternate(routes, pathname, target, homePaths[target]);
@@ -54,10 +54,7 @@ export function LanguageSwitcher({ locale, routes, catalogPaths, homePaths, labe
                 aria-current={current ? "true" : undefined}
                 onClick={(event) => onSelect(event, target, href)}
                 prefetch={false}
-                className={cn(
-                  "flex h-8 min-w-9 items-center justify-center rounded-full px-2 text-xs font-semibold tracking-wide uppercase transition-colors",
-                  current ? "bg-brand-600 text-on-brand" : "text-ink-soft hover:bg-surface hover:text-ink",
-                )}
+                className={cn("flex h-8 min-w-8 items-center justify-center px-1 transition-opacity", current ? "text-ink" : "text-muted hover:text-ink")}
               >
                 <span aria-hidden="true">{target}</span>
                 <span className="sr-only">{localeNames[target]}</span>

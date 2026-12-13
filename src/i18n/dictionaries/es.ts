@@ -11,7 +11,7 @@ export const es = {
     siteDescription:
       "Herramientas fáciles de usar y soluciones a medida para que comercios, profesionales y pymes consigan clientes, ordenen su trabajo y ahorren tiempo.",
     defaultTitle: "AtajoLab: herramientas y soluciones para tu negocio",
-    ogImageAlt: "AtajoLab: herramientas y soluciones para tu negocio.",
+    ogImageAlt: "AtajoLab, estudio digital integral: creamos lo digital de tu negocio.",
   },
   a11y: {
     skipToContent: "Saltar al contenido",
@@ -212,7 +212,7 @@ export const es = {
         "Quien atiende ve todas las solicitudes ordenadas en un panel.",
         "Se pueden dejar notas, asignar responsables y agendar entrevistas.",
       ],
-      note: "Adhera es un proyecto propio de AtajoLab, hecho para mostrar el tipo de solución a medida que podemos desarrollar. No es un producto a la venta ni una implementación para un cliente.",
+      note: "Adhera es una demostración hecha para mostrar el tipo de solución a medida que podemos desarrollar. No es un producto a la venta ni una implementación para un cliente.",
       cta: "Ver el proyecto",
       allProjects: "Ver todos los proyectos",
     },
@@ -360,7 +360,7 @@ export const es = {
     description:
       "Soluciones a medida y herramientas propias. De cada una contamos qué problema resuelve, cómo funciona y, al final, con qué tecnologías está hecha.",
     listLabel: "Lista de proyectos",
-    kinds: { CUSTOM_DEVELOPMENT: "Demo funcional", OWN_PRODUCT: "Herramienta propia" },
+    kinds: { CUSTOM_DEVELOPMENT: "Demo funcional" },
     stack: "Tecnologías",
     viewCase: "Ver el proyecto",
     bannerTitle: "¿Querés algo parecido para tu negocio?",

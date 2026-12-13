@@ -1,4 +1,3 @@
-import { Timer } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -7,8 +6,10 @@ import { cn } from "@/lib/utils";
  */
 export function ColdStartNote({ text, className }: { text: string; className?: string }) {
   return (
-    <p className={cn("flex items-start gap-2 text-sm leading-snug text-muted", className)}>
-      <Timer aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-600" />
+    <p className={cn("flex items-start gap-2.5 text-sm leading-snug text-muted", className)}>
+      <span aria-hidden="true" className="label mt-0.5 shrink-0 text-brand-600">
+        ◷
+      </span>
       <span>{text}</span>
     </p>
   );
