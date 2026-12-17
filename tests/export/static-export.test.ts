@@ -74,7 +74,7 @@ test("the store is linked from the home and the catalog in both languages", () =
   for (const locale of locales) {
     for (const route of [`/${locale}/`, `/${locale}/microapps/`]) {
       const html = read(route);
-      assert.match(html, /<a [^>]*href="https:\/\/tienda\.atajolab\.dev\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"|<a href="https:\/\/tienda\.atajolab\.dev\/" target="_blank" rel="noopener noreferrer"/, route);
+      assert.match(html, /<a [^>]*href="https:\/\/tienda.atajolab.com.ar\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"|<a href="https:\/\/tienda.atajolab.com.ar\/" target="_blank" rel="noopener noreferrer"/, route);
       assert.ok(html.includes("/images/shop/productos-qr-nfc.webp"), `store image on ${route}`);
     }
     assert.ok(read(`/${locale}/microapps/`).includes(cta[locale]), `store CTA on the catalog (${locale})`);
@@ -83,7 +83,7 @@ test("the store is linked from the home and the catalog in both languages", () =
 });
 
 test("Agendia is launched: official links, structured data and no coming-soon wording", () => {
-  const official = 'href="https://agendia.atajolab.dev';
+  const official = 'href="https://agendia.atajolab.com.ar';
   for (const locale of locales) {
     // Everything above the list of other tools, which still shows tools that are coming soon.
     const full = read(microappPaths("agendia")[locale]);
@@ -158,7 +158,7 @@ test("Cloudflare Pages config files are exported", () => {
 });
 
 test("AtajoLab Presupuestos is launched: real links, own social metadata, structured data and sitemap", () => {
-  const product = "https://presupuestos.atajolab.dev";
+  const product = "https://presupuestos.atajolab.com.ar";
   const sitemap = readFileSync(join(outDir, "sitemap.xml"), "utf8");
   for (const locale of locales) {
     const path = microappPaths("atajolab-presupuestos")[locale];
@@ -193,7 +193,7 @@ test("AtajoLab QR page: sections, real links, own social metadata and FAQ struct
     const full = read(path);
     const page = full.slice(0, full.indexOf('id="otras"'));
     for (const title of sections[locale]) assert.ok(page.includes(title), `${title} (${locale})`);
-    assert.ok(page.includes('href="https://qr.atajolab.dev"'), `product link ${locale}`);
+    assert.ok(page.includes('href="https://qr.atajolab.com.ar"'), `product link ${locale}`);
     assert.ok(page.includes('href="#como-funciona"'), `anchor ${locale}`);
     assert.match(page, /"@type":"FAQPage"/, `faq data ${locale}`);
     assert.doesNotMatch(page, /Próximamente|Coming soon|En desarrollo/i);

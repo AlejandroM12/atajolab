@@ -176,7 +176,7 @@ export const en: Dictionary = {
       ],
       primary: "Try Agendia for free",
       secondary: "Get to know Agendia",
-      note: "14-day trial with every feature. Agendia opens at agendia.atajolab.dev.",
+      note: "14-day trial with every feature. Agendia opens at agendia.atajolab.com.ar.",
     },
     presupuestos: {
       eyebrow: "Quotes as PDF",
@@ -193,7 +193,7 @@ export const en: Dictionary = {
       primary: "Create a quote for free",
       secondary: "Get to know AtajoLab Presupuestos",
       detail: "See the full page",
-      note: "You build and preview without an account. You need a free account to download the PDF. It opens at presupuestos.atajolab.dev.",
+      note: "You build and preview without an account. You need a free account to download the PDF. It opens at presupuestos.atajolab.com.ar.",
     },
     caseStudy: {
       eyebrow: "See what we can build",
@@ -232,7 +232,7 @@ export const en: Dictionary = {
     cta: "Explore the store",
     imageAlt:
       "AtajoLab Shop products: a counter stand with a QR code for leaving reviews, a table sign with a QR code for the menu, an NFC card and a QR sticker.",
-    note: "Opens tienda.atajolab.dev. The store is in Spanish.",
+    note: "Opens tienda.atajolab.com.ar. The store is in Spanish.",
     bannerTitle: "Looking for physical QR and NFC products?",
     bannerText: "AtajoLab Shop has personalized stands, cards and stickers for your business or your event.",
   },

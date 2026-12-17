@@ -40,7 +40,7 @@ Requires `wrangler login`. Useful for a first test without connecting the reposi
 
 1. In the Pages project: **Custom domains → Set up a domain → `atajolab.dev`** (and `www.atajolab.dev` if wanted).
 2. If the `atajolab.dev` zone is on Cloudflare, the record is created automatically. Otherwise, create a `CNAME` to `<project>.pages.dev`; the apex domain needs the zone on Cloudflare or a provider with CNAME flattening/ALIAS.
-3. **Do not touch** the existing records for the microapps (`qr.atajolab.dev`, `adhera.atajolab.dev`) or for email (`mail.atajolab.dev`, MX, SPF/DKIM). This site only links to those subdomains.
+3. **Do not touch** the existing records for the microapps (`qr.atajolab.com.ar`, `adhera.atajolab.dev`) or for email (`mail.atajolab.dev`, MX, SPF/DKIM). This site only links to those subdomains.
 4. Redirect `www` to the apex (or the other way around) so there is a single canonical host. The site declares `https://atajolab.com.ar` in canonical URLs and the sitemap.
 
 ## Headers and redirects

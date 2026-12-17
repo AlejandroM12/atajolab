@@ -14,7 +14,7 @@ export const site = {
  */
 export const shop = {
   name: "AtajoLab Shop",
-  url: "https://tienda.atajolab.dev/",
+  url: "https://tienda.atajolab.com.ar/",
   image: { src: "/images/shop/productos-qr-nfc.webp", width: 1600, height: 1000 },
 } as const;
 

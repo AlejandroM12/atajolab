@@ -47,7 +47,7 @@ test("unavailable never links", () => {
 
 test("paid with its own app → open-app, not a buy button", () => {
   const cta = getMicroappCta(
-    app({ pricingModel: "ONE_TIME", appUrl: "https://qr.atajolab.dev", checkout: { provider: "mercadopago", enabled: false } }),
+    app({ pricingModel: "ONE_TIME", appUrl: "https://qr.atajolab.com.ar", checkout: { provider: "mercadopago", enabled: false } }),
   );
   assert.equal(cta.kind, "open-app");
 });
