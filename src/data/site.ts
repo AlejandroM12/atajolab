@@ -3,7 +3,7 @@ import type { NavItem } from "../types/content";
 export const site = {
   name: "AtajoLab",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://atajolab.com.ar").replace(/\/$/, ""),
-  email: "atajolab.tools@gmail.com",
+  email: "contacto@atajolab.com.ar",
   /** International format without symbols (e.g. "5491112345678"). Empty until the number is confirmed: the UI hides WhatsApp. */
   whatsapp: "",
 } as const;
