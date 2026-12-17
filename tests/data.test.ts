@@ -113,9 +113,9 @@ test("Agendia is available, links to its official site and only shows prices tha
   const agendia = microappSources.find((app) => app.id === "agendia");
   assert.ok(agendia);
   assert.equal(agendia.status, "AVAILABLE");
-  assert.equal(agendia.appUrl, "https://agendia.atajolab.dev/registro");
+  assert.equal(agendia.appUrl, "https://agendia.atajolab.com.ar/registro");
   assert.equal(agendia.ctaLabel?.es, "Probar Agendia gratis");
-  assert.equal(agendia.trial?.href, "https://agendia.atajolab.dev");
+  assert.equal(agendia.trial?.href, "https://agendia.atajolab.com.ar");
   assert.equal(agendia.trial?.label.es, "Conocer Agendia");
   assert.deepEqual(agendia.plans?.map((plan) => [plan.id, plan.price, plan.billingPeriod]), [
     ["profesional", 9900, "MONTHLY"],
@@ -145,14 +145,14 @@ test("AtajoLab Presupuestos is available, free, opens the real product and sells
   assert.ok(app);
   assert.equal(app.status, "AVAILABLE");
   assert.equal(app.pricingModel, "FREE");
-  assert.equal(app.appUrl, "https://presupuestos.atajolab.dev/crear");
-  assert.equal(app.trial?.href, "https://presupuestos.atajolab.dev");
+  assert.equal(app.appUrl, "https://presupuestos.atajolab.com.ar/crear");
+  assert.equal(app.trial?.href, "https://presupuestos.atajolab.com.ar");
   assert.equal(app.ctaLabel?.es, "Crear un presupuesto gratis");
   assert.equal(app.trial?.label.es, "Conocer AtajoLab Presupuestos");
   assert.equal(app.plans, undefined);
   assert.equal(app.price, undefined);
   assert.equal(app.features.es.length, app.features.en.length);
-  for (const link of app.officialLinks ?? []) assert.match(link.href, /^https:\/\/presupuestos\.atajolab\.dev(\/crear)?$/);
+  for (const link of app.officialLinks ?? []) assert.match(link.href, /^https:\/\/presupuestos.atajolab.com.ar(\/crear)?$/);
   const text = strings(app).join(" ");
   assert.doesNotMatch(text, /próximamente|coming soon|en desarrollo|in development/i);
   assert.doesNotMatch(text, /pack premium|\bpro\b|contratá|suscrib|subscribe|\$ ?\d/i);
@@ -176,7 +176,7 @@ test("AtajoLab QR opens the real product, lists the verified formats and does no
   const qr = microappSources.find((app) => app.id === "atajolab-qr");
   assert.ok(qr);
   assert.equal(qr.status, "AVAILABLE");
-  assert.equal(qr.appUrl, "https://qr.atajolab.dev");
+  assert.equal(qr.appUrl, "https://qr.atajolab.com.ar");
   assert.equal(qr.ctaLabel?.es, "Crear mi QR gratis");
   assert.equal(qr.trial?.href, "#como-funciona");
   assert.equal(qr.price, undefined);
@@ -186,7 +186,7 @@ test("AtajoLab QR opens the real product, lists the verified formats and does no
   // The server stays awake (checked after 18 idle minutes), so the slow-start notice does not apply.
   assert.equal(qr.hosting?.coldStart, undefined);
   assert.equal(qr.steps?.es.length, 4);
-  for (const link of qr.officialLinks ?? []) assert.match(link.href, /^https:\/\/qr\.atajolab\.dev(\/|$)/);
+  for (const link of qr.officialLinks ?? []) assert.match(link.href, /^https:\/\/qr.atajolab.com.ar(\/|$)/);
   const formats = qr.formats?.es.groups.flatMap((group) => group.items.map((item) => `${item.name} ${item.size}`));
   assert.deepEqual(formats, [
     "Cartel A6 105 × 148 mm",
@@ -238,7 +238,7 @@ test("the cost calculator is available, free, and links to its own site; the hou
   const costs = microappSources.find((a) => a.id === "calculadora-costos-precios")!;
   assert.equal(costs.status, "AVAILABLE");
   assert.equal(costs.pricingModel, "FREE");
-  assert.equal(costs.appUrl, "https://costos.atajolab.dev");
+  assert.equal(costs.appUrl, "https://costos.atajolab.com.ar");
   assert.equal(costs.price, undefined);
   assert.notEqual(costs.checkout?.enabled, true);
   assert.ok(costs.images.length >= 3);

@@ -181,7 +181,7 @@ export const es = {
       ],
       primary: "Probar Agendia gratis",
       secondary: "Conocer Agendia",
-      note: "14 días de prueba con todas las funciones. Agendia se abre en agendia.atajolab.dev.",
+      note: "14 días de prueba con todas las funciones. Agendia se abre en agendia.atajolab.com.ar.",
     },
     presupuestos: {
       eyebrow: "Presupuestos en PDF",
@@ -198,7 +198,7 @@ export const es = {
       primary: "Crear un presupuesto gratis",
       secondary: "Conocer AtajoLab Presupuestos",
       detail: "Ver la ficha completa",
-      note: "Armás y previsualizás sin cuenta. Para descargar el PDF necesitás una cuenta gratuita. Se abre en presupuestos.atajolab.dev.",
+      note: "Armás y previsualizás sin cuenta. Para descargar el PDF necesitás una cuenta gratuita. Se abre en presupuestos.atajolab.com.ar.",
     },
     caseStudy: {
       eyebrow: "Conocé lo que podemos crear",
@@ -237,7 +237,7 @@ export const es = {
     cta: "Explorar la tienda",
     imageAlt:
       "Productos de AtajoLab Shop: un soporte para mostrador con código QR para dejar reseñas, un cartel de mesa con QR para ver el menú, una tarjeta NFC y un sticker QR.",
-    note: "Se abre en tienda.atajolab.dev.",
+    note: "Se abre en tienda.atajolab.com.ar.",
     bannerTitle: "¿Buscás productos físicos con QR y NFC?",
     bannerText:
       "En AtajoLab Shop encontrás soportes, tarjetas y stickers personalizados para tu negocio o tu evento.",

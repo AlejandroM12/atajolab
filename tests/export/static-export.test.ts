@@ -30,14 +30,14 @@ test("each page declares its language, canonical and hreflang alternates", () =>
     for (const locale of locales) {
       const html = read(route[locale]);
       assert.match(html, new RegExp(`<html lang="${htmlLang[locale]}"`), route[locale]);
-      assert.ok(html.includes(`<link rel="canonical" href="https://atajolab.dev${route[locale]}"/>`), `canonical ${route[locale]}`);
+      assert.ok(html.includes(`<link rel="canonical" href="https://atajolab.com.ar${route[locale]}"/>`), `canonical ${route[locale]}`);
       for (const other of locales) {
         assert.ok(
-          html.includes(`hrefLang="${htmlLang[other]}" href="https://atajolab.dev${route[other]}"`),
+          html.includes(`hrefLang="${htmlLang[other]}" href="https://atajolab.com.ar${route[other]}"`),
           `hreflang ${other} on ${route[locale]}`,
         );
       }
-      assert.ok(html.includes(`hrefLang="x-default" href="https://atajolab.dev${route.es}"`), `x-default ${route[locale]}`);
+      assert.ok(html.includes(`hrefLang="x-default" href="https://atajolab.com.ar${route.es}"`), `x-default ${route[locale]}`);
     }
   }
 });
@@ -59,13 +59,13 @@ test("upcoming microapps are noindex in both languages; available ones are index
 
 test("sitemap lists both languages with alternates, includes the available tools and skips upcoming ones", () => {
   const sitemap = readFileSync(join(outDir, "sitemap.xml"), "utf8");
-  assert.ok(sitemap.includes("<loc>https://atajolab.dev/es/</loc>"));
-  assert.ok(sitemap.includes("<loc>https://atajolab.dev/en/solutions/</loc>"));
+  assert.ok(sitemap.includes("<loc>https://atajolab.com.ar/es/</loc>"));
+  assert.ok(sitemap.includes("<loc>https://atajolab.com.ar/en/solutions/</loc>"));
   assert.ok(sitemap.includes('hreflang="x-default"'));
-  assert.ok(sitemap.includes("<loc>https://atajolab.dev/es/microapps/agendia/</loc>"), "Agendia missing from sitemap");
-  assert.ok(sitemap.includes("<loc>https://atajolab.dev/en/microapps/agendia/</loc>"), "Agendia missing from sitemap");
-  assert.ok(sitemap.includes("<loc>https://atajolab.dev/es/microapps/calculadora-costos-precios/</loc>"), "cost calculator missing from sitemap");
-  assert.ok(sitemap.includes("<loc>https://atajolab.dev/en/microapps/cost-pricing-calculator/</loc>"), "cost calculator missing from sitemap");
+  assert.ok(sitemap.includes("<loc>https://atajolab.com.ar/es/microapps/agendia/</loc>"), "Agendia missing from sitemap");
+  assert.ok(sitemap.includes("<loc>https://atajolab.com.ar/en/microapps/agendia/</loc>"), "Agendia missing from sitemap");
+  assert.ok(sitemap.includes("<loc>https://atajolab.com.ar/es/microapps/calculadora-costos-precios/</loc>"), "cost calculator missing from sitemap");
+  assert.ok(sitemap.includes("<loc>https://atajolab.com.ar/en/microapps/cost-pricing-calculator/</loc>"), "cost calculator missing from sitemap");
   assert.ok(!sitemap.includes("calculadora-tarifa-hora"), "upcoming tool in sitemap");
 });
 
@@ -74,7 +74,7 @@ test("the store is linked from the home and the catalog in both languages", () =
   for (const locale of locales) {
     for (const route of [`/${locale}/`, `/${locale}/microapps/`]) {
       const html = read(route);
-      assert.match(html, /<a [^>]*href="https:\/\/tienda\.atajolab\.dev\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"|<a href="https:\/\/tienda\.atajolab\.dev\/" target="_blank" rel="noopener noreferrer"/, route);
+      assert.match(html, /<a [^>]*href="https:\/\/tienda.atajolab.com.ar\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"|<a href="https:\/\/tienda.atajolab.com.ar\/" target="_blank" rel="noopener noreferrer"/, route);
       assert.ok(html.includes("/images/shop/productos-qr-nfc.webp"), `store image on ${route}`);
     }
     assert.ok(read(`/${locale}/microapps/`).includes(cta[locale]), `store CTA on the catalog (${locale})`);
@@ -83,7 +83,7 @@ test("the store is linked from the home and the catalog in both languages", () =
 });
 
 test("Agendia is launched: official links, structured data and no coming-soon wording", () => {
-  const official = 'href="https://agendia.atajolab.dev';
+  const official = 'href="https://agendia.atajolab.com.ar';
   for (const locale of locales) {
     // Everything above the list of other tools, which still shows tools that are coming soon.
     const full = read(microappPaths("agendia")[locale]);
@@ -103,7 +103,7 @@ test("Agendia is launched: official links, structured data and no coming-soon wo
 });
 
 test("robots.txt points to the sitemap", () => {
-  assert.match(readFileSync(join(outDir, "robots.txt"), "utf8"), /Sitemap: https:\/\/atajolab\.dev\/sitemap\.xml/);
+  assert.match(readFileSync(join(outDir, "robots.txt"), "utf8"), /Sitemap: https:\/\/atajolab.com.ar\/sitemap\.xml/);
 });
 
 test("the root forwards to /es/ without a server and is not indexed", () => {
@@ -144,7 +144,7 @@ test("every page has exactly one h1, and no image is missing its alt attribute",
 test("the studio pages are in the sitemap and keep the existing top-level URLs", () => {
   const sitemap = readFileSync(join(outDir, "sitemap.xml"), "utf8");
   for (const path of ["/es/estudio/", "/en/studio/", "/es/soluciones/software-y-apps/", "/en/solutions/ai-and-automation/", "/es/proyectos/signaldesk/", "/en/projects/signaldesk/"]) {
-    assert.ok(sitemap.includes(`<loc>https://atajolab.dev${path}</loc>`), path);
+    assert.ok(sitemap.includes(`<loc>https://atajolab.com.ar${path}</loc>`), path);
   }
   // URLs published before the redesign must keep answering.
   for (const path of ["/es/microapps/", "/es/microapps/agendia/", "/es/microapps/atajolab-qr/", "/es/microapps/calculadora-costos-precios/", "/es/soluciones/", "/es/proyectos/", "/es/proyectos/adhera/", "/es/proyectos/atajolab-qr/", "/es/contacto/", "/es/preguntas-frecuentes/", "/en/solutions/", "/en/projects/adhera/", "/en/contact/", "/en/faq/"]) {
@@ -158,7 +158,7 @@ test("Cloudflare Pages config files are exported", () => {
 });
 
 test("AtajoLab Presupuestos is launched: real links, own social metadata, structured data and sitemap", () => {
-  const product = "https://presupuestos.atajolab.dev";
+  const product = "https://presupuestos.atajolab.com.ar";
   const sitemap = readFileSync(join(outDir, "sitemap.xml"), "utf8");
   for (const locale of locales) {
     const path = microappPaths("atajolab-presupuestos")[locale];
@@ -169,14 +169,14 @@ test("AtajoLab Presupuestos is launched: real links, own social metadata, struct
     assert.match(page, /"@type":"SoftwareApplication"/, `structured data ${locale}`);
     assert.match(page, /"price":0/, `free offer ${locale}`);
     assert.doesNotMatch(page, /Próximamente|Coming soon|En desarrollo/i, `coming soon wording ${locale}`);
-    const image = `https://atajolab.dev/og/presupuestos-${locale}.png`;
+    const image = `https://atajolab.com.ar/og/presupuestos-${locale}.png`;
     assert.ok(full.includes(`<meta property="og:image" content="${image}"`), `og:image ${locale}`);
     assert.ok(full.includes(`<meta name="twitter:image" content="${image}"`), `twitter:image ${locale}`);
     assert.match(full, /<meta property="og:image:width" content="1200"/);
     assert.match(full, /<meta property="og:image:height" content="630"/);
     assert.match(full, /<meta name="twitter:card" content="summary_large_image"/);
-    assert.ok(full.includes(`<link rel="canonical" href="https://atajolab.dev${path}"`), `canonical ${locale}`);
-    assert.ok(sitemap.includes(`<loc>https://atajolab.dev${path}</loc>`), `sitemap ${locale}`);
+    assert.ok(full.includes(`<link rel="canonical" href="https://atajolab.com.ar${path}"`), `canonical ${locale}`);
+    assert.ok(sitemap.includes(`<loc>https://atajolab.com.ar${path}</loc>`), `sitemap ${locale}`);
     assert.ok(existsSync(join(outDir, "og", `presupuestos-${locale}.png`)), `image file ${locale}`);
     assert.ok(read(`/${locale}/`).includes(`href="${path}"`), `home links to the product page ${locale}`);
   }
@@ -193,14 +193,14 @@ test("AtajoLab QR page: sections, real links, own social metadata and FAQ struct
     const full = read(path);
     const page = full.slice(0, full.indexOf('id="otras"'));
     for (const title of sections[locale]) assert.ok(page.includes(title), `${title} (${locale})`);
-    assert.ok(page.includes('href="https://qr.atajolab.dev"'), `product link ${locale}`);
+    assert.ok(page.includes('href="https://qr.atajolab.com.ar"'), `product link ${locale}`);
     assert.ok(page.includes('href="#como-funciona"'), `anchor ${locale}`);
     assert.match(page, /"@type":"FAQPage"/, `faq data ${locale}`);
     assert.doesNotMatch(page, /Próximamente|Coming soon|En desarrollo/i);
-    const image = `https://atajolab.dev/og/qr-${locale}.png`;
+    const image = `https://atajolab.com.ar/og/qr-${locale}.png`;
     assert.ok(full.includes(`<meta property="og:image" content="${image}"`), `og:image ${locale}`);
     assert.ok(full.includes(`<meta name="twitter:image" content="${image}"`), `twitter:image ${locale}`);
-    assert.ok(full.includes(`<link rel="canonical" href="https://atajolab.dev${path}"`), `canonical ${locale}`);
+    assert.ok(full.includes(`<link rel="canonical" href="https://atajolab.com.ar${path}"`), `canonical ${locale}`);
     assert.ok(existsSync(join(outDir, "og", `qr-${locale}.png`)), `image file ${locale}`);
   }
 });
@@ -221,8 +221,8 @@ test("the old showreel and prototypes are not shipped, and no page mentions Lega
 });
 
 test("each language shares its own social image and the icons come from the new identity", () => {
-  assert.match(read("/es/"), /property="og:image" content="https:\/\/atajolab.dev\/og-es.png"/);
-  assert.match(read("/en/"), /property="og:image" content="https:\/\/atajolab.dev\/og-en.png"/);
+  assert.match(read("/es/"), /property="og:image" content="https:\/\/atajolab.com.ar\/og-es.png"/);
+  assert.match(read("/en/"), /property="og:image" content="https:\/\/atajolab.com.ar\/og-en.png"/);
   for (const f of ["og-es.png", "og-en.png", "favicon.ico", "icon.svg", "apple-icon.png", "manifest.webmanifest", "brand/atajolab-icon-192.png", "brand/atajolab-icon-512.png"]) {
     assert.ok(existsSync(join(outDir, f)), f);
   }

@@ -93,9 +93,9 @@ test("every route is unique and starts with its language", () => {
 
 test("hreflang alternates list both languages and x-default (Spanish)", () => {
   assert.deepEqual(languageAlternates({ es: "/es/soluciones/", en: "/en/solutions/" }), {
-    "es-AR": "https://atajolab.dev/es/soluciones/",
-    en: "https://atajolab.dev/en/solutions/",
-    "x-default": "https://atajolab.dev/es/soluciones/",
+    "es-AR": "https://atajolab.com.ar/es/soluciones/",
+    en: "https://atajolab.com.ar/en/solutions/",
+    "x-default": "https://atajolab.com.ar/es/soluciones/",
   });
 });
 
@@ -103,7 +103,7 @@ test("page metadata is localized with canonical, hreflang and Open Graph locale"
   const paths = { es: "/es/contacto/", en: "/en/contact/" };
   const meta = pageMetadata({ locale: "en", title: "Contact", description: "d", paths });
   assert.equal(meta.alternates?.canonical, "/en/contact/");
-  assert.equal((meta.alternates?.languages as Record<string, string>)["x-default"], "https://atajolab.dev/es/contacto/");
+  assert.equal((meta.alternates?.languages as Record<string, string>)["x-default"], "https://atajolab.com.ar/es/contacto/");
   assert.equal((meta.openGraph as { locale: string }).locale, "en_US");
   assert.equal(meta.robots, undefined);
   const hidden = pageMetadata({ locale: "es", title: "x", description: "d", paths, noIndex: true });

@@ -2,7 +2,7 @@ import type { NavItem } from "../types/content";
 
 export const site = {
   name: "AtajoLab",
-  url: "https://atajolab.dev",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://atajolab.com.ar").replace(/\/$/, ""),
   email: "atajolab.tools@gmail.com",
   /** International format without symbols (e.g. "5491112345678"). Empty until the number is confirmed: the UI hides WhatsApp. */
   whatsapp: "",
@@ -14,7 +14,7 @@ export const site = {
  */
 export const shop = {
   name: "AtajoLab Shop",
-  url: "https://tienda.atajolab.dev/",
+  url: "https://tienda.atajolab.com.ar/",
   image: { src: "/images/shop/productos-qr-nfc.webp", width: 1600, height: 1000 },
 } as const;
 

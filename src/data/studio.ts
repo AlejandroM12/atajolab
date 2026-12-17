@@ -330,7 +330,7 @@ export const workSources: WorkSource[] = [
       alt: { es: "Agenda de Agendia con los turnos del día.", en: "Agendia schedule with the day's appointments." },
     },
     page: { kind: "microapp", id: "agendia" },
-    external: "https://agendia.atajolab.dev",
+    external: "https://agendia.atajolab.com.ar",
     tone: "dark",
   },
   {
@@ -362,7 +362,7 @@ export const workSources: WorkSource[] = [
       alt: { es: "Editor de AtajoLab QR con opciones de estilo.", en: "AtajoLab QR editor with style options." },
     },
     page: { kind: "microapp", id: "atajolab-qr" },
-    external: "https://qr.atajolab.dev",
+    external: "https://qr.atajolab.com.ar",
     tone: "paper",
   },
   {
@@ -378,7 +378,7 @@ export const workSources: WorkSource[] = [
       alt: { es: "Editor de AtajoLab Presupuestos.", en: "AtajoLab Presupuestos editor." },
     },
     page: { kind: "microapp", id: "atajolab-presupuestos" },
-    external: "https://presupuestos.atajolab.dev",
+    external: "https://presupuestos.atajolab.com.ar",
     tone: "dark",
   },
   {
@@ -394,7 +394,7 @@ export const workSources: WorkSource[] = [
       alt: { es: "Resultado de la calculadora de costos y precios.", en: "Cost and pricing calculator result." },
     },
     page: { kind: "microapp", id: "calculadora-costos-precios" },
-    external: "https://costos.atajolab.dev",
+    external: "https://costos.atajolab.com.ar",
     tone: "paper",
   },
   {
@@ -410,7 +410,7 @@ export const workSources: WorkSource[] = [
       alt: { es: "Productos físicos con QR y NFC de AtajoLab Shop.", en: "Physical QR and NFC products from AtajoLab Shop." },
     },
     page: null,
-    external: "https://tienda.atajolab.dev/",
+    external: "https://tienda.atajolab.com.ar/",
     tone: "dark",
   },
   {

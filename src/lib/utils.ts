@@ -8,7 +8,7 @@ export function isExternalUrl(href: string): boolean {
   return /^https?:\/\//.test(href);
 }
 
-/** Host without protocol, e.g. "qr.atajolab.dev". */
+/** Host without protocol, e.g. "qr.atajolab.com.ar". */
 export function displayHost(url: string): string {
   try {
     return new URL(url).host;

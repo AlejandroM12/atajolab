@@ -570,7 +570,7 @@ export const microappSources: MicroappSource[] = [
         cta: "Create my QR",
       },
     },
-    appUrl: "https://qr.atajolab.dev",
+    appUrl: "https://qr.atajolab.com.ar",
     ctaLabel: { es: "Crear mi QR gratis", en: "Create my QR for free" },
     trial: {
       label: { es: "Descubrir cómo funciona", en: "See how it works" },
@@ -579,11 +579,11 @@ export const microappSources: MicroappSource[] = [
     checkout: { provider: "mercadopago", enabled: false },
     projectId: "atajolab-qr",
     officialLinks: [
-      { label: { es: "Sitio oficial de AtajoLab QR", en: "AtajoLab QR official site" }, href: "https://qr.atajolab.dev" },
-      { label: { es: "Editor avanzado", en: "Advanced editor" }, href: "https://qr.atajolab.dev/crear" },
+      { label: { es: "Sitio oficial de AtajoLab QR", en: "AtajoLab QR official site" }, href: "https://qr.atajolab.com.ar" },
+      { label: { es: "Editor avanzado", en: "Advanced editor" }, href: "https://qr.atajolab.com.ar/crear" },
       {
         label: { es: "Preguntas frecuentes", en: "Frequently asked questions" },
-        href: "https://qr.atajolab.dev/preguntas-frecuentes",
+        href: "https://qr.atajolab.com.ar/preguntas-frecuentes",
       },
     ],
     social: {
@@ -719,12 +719,12 @@ export const microappSources: MicroappSource[] = [
       es: { title: "Poné tus precios con números claros.", text: "Cargá tu primer costo y mirá el precio al instante. Es gratis y no pide registro.", cta: "Calcular mi precio" },
       en: { title: "Set your prices with clear numbers.", text: "Enter your first cost and see the price instantly. It is free and needs no sign-up.", cta: "Calculate my price" },
     },
-    appUrl: "https://costos.atajolab.dev",
+    appUrl: "https://costos.atajolab.com.ar",
     ctaLabel: { es: "Calcular mi precio gratis", en: "Calculate my price for free" },
     trial: { label: { es: "Descubrir cómo funciona", en: "See how it works" }, href: "#como-funciona" },
     officialLinks: [
-      { label: { es: "Abrir la calculadora", en: "Open the calculator" }, href: "https://costos.atajolab.dev" },
-      { label: { es: "Ayuda y preguntas frecuentes", en: "Help and frequently asked questions" }, href: "https://costos.atajolab.dev/ayuda" },
+      { label: { es: "Abrir la calculadora", en: "Open the calculator" }, href: "https://costos.atajolab.com.ar" },
+      { label: { es: "Ayuda y preguntas frecuentes", en: "Help and frequently asked questions" }, href: "https://costos.atajolab.com.ar/ayuda" },
     ],
     social: {
       image: { es: "/og/costos-es.png", en: "/og/costos-en.png" },
@@ -941,20 +941,20 @@ export const microappSources: MicroappSource[] = [
         },
       ],
     },
-    appUrl: "https://presupuestos.atajolab.dev/crear",
+    appUrl: "https://presupuestos.atajolab.com.ar/crear",
     ctaLabel: { es: "Crear un presupuesto gratis", en: "Create a quote for free" },
     trial: {
       label: { es: "Conocer AtajoLab Presupuestos", en: "Get to know AtajoLab Presupuestos" },
-      href: "https://presupuestos.atajolab.dev",
+      href: "https://presupuestos.atajolab.com.ar",
     },
     officialLinks: [
       {
         label: { es: "Sitio oficial de AtajoLab Presupuestos", en: "AtajoLab Presupuestos official site" },
-        href: "https://presupuestos.atajolab.dev",
+        href: "https://presupuestos.atajolab.com.ar",
       },
       {
         label: { es: "Crear un presupuesto gratis", en: "Create a quote for free" },
-        href: "https://presupuestos.atajolab.dev/crear",
+        href: "https://presupuestos.atajolab.com.ar/crear",
       },
     ],
     social: {
@@ -1000,8 +1000,8 @@ export const microappSources: MicroappSource[] = [
       en: "Monthly subscription or one-time license",
     },
     pricingNote: {
-      es: "Precios en pesos argentinos, tal como figuran en agendia.atajolab.dev, donde siempre está el valor actualizado. También existe una licencia de pago único, con la instalación y la configuración a cargo de AtajoLab, que se coordina después del pago. Desde el segundo año, el alojamiento, el dominio y el soporte se renuevan por separado. Valores y condiciones: agendia.atajolab.dev/licencia.",
-      en: "Prices in Argentine pesos, as listed on agendia.atajolab.dev, where the current price is always published. There is also a one-time license, with installation and setup handled by AtajoLab and arranged after payment. From the second year, hosting, domain and support renew separately. Prices and terms: agendia.atajolab.dev/licencia.",
+      es: "Precios en pesos argentinos, tal como figuran en agendia.atajolab.com.ar, donde siempre está el valor actualizado. También existe una licencia de pago único, con la instalación y la configuración a cargo de AtajoLab, que se coordina después del pago. Desde el segundo año, el alojamiento, el dominio y el soporte se renuevan por separado. Valores y condiciones: agendia.atajolab.com.ar/licencia.",
+      en: "Prices in Argentine pesos, as listed on agendia.atajolab.com.ar, where the current price is always published. There is also a one-time license, with installation and setup handled by AtajoLab and arranged after payment. From the second year, hosting, domain and support renew separately. Prices and terms: agendia.atajolab.com.ar/licencia.",
     },
     plans: [
       {
@@ -1181,18 +1181,18 @@ export const microappSources: MicroappSource[] = [
         },
       ],
     },
-    appUrl: "https://agendia.atajolab.dev/registro",
+    appUrl: "https://agendia.atajolab.com.ar/registro",
     ctaLabel: { es: "Probar Agendia gratis", en: "Try Agendia for free" },
     trial: {
       label: { es: "Conocer Agendia", en: "Get to know Agendia" },
-      href: "https://agendia.atajolab.dev",
+      href: "https://agendia.atajolab.com.ar",
     },
     officialLinks: [
-      { label: { es: "Sitio oficial de Agendia", en: "Agendia official site" }, href: "https://agendia.atajolab.dev" },
-      { label: { es: "Precios y planes", en: "Pricing and plans" }, href: "https://agendia.atajolab.dev/precios" },
+      { label: { es: "Sitio oficial de Agendia", en: "Agendia official site" }, href: "https://agendia.atajolab.com.ar" },
+      { label: { es: "Precios y planes", en: "Pricing and plans" }, href: "https://agendia.atajolab.com.ar/precios" },
       {
         label: { es: "Licencia independiente", en: "Independent license" },
-        href: "https://agendia.atajolab.dev/licencia",
+        href: "https://agendia.atajolab.com.ar/licencia",
       },
     ],
     seoTitle: {

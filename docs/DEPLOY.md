@@ -1,4 +1,4 @@
-# Deploying atajolab.dev
+# Deploying atajolab.com.ar (alias: atajolab.dev)
 
 How to publish the site on Cloudflare Pages with the `atajolab.dev` domain. **None of this has been done yet**: there is no Pages project, no credentials and no DNS change.
 
@@ -40,8 +40,8 @@ Requires `wrangler login`. Useful for a first test without connecting the reposi
 
 1. In the Pages project: **Custom domains → Set up a domain → `atajolab.dev`** (and `www.atajolab.dev` if wanted).
 2. If the `atajolab.dev` zone is on Cloudflare, the record is created automatically. Otherwise, create a `CNAME` to `<project>.pages.dev`; the apex domain needs the zone on Cloudflare or a provider with CNAME flattening/ALIAS.
-3. **Do not touch** the existing records for the microapps (`qr.atajolab.dev`, `adhera.atajolab.dev`) or for email (`mail.atajolab.dev`, MX, SPF/DKIM). This site only links to those subdomains.
-4. Redirect `www` to the apex (or the other way around) so there is a single canonical host. The site declares `https://atajolab.dev` in canonical URLs and the sitemap.
+3. **Do not touch** the existing records for the microapps (`qr.atajolab.com.ar`, `adhera.atajolab.dev`) or for email (`mail.atajolab.dev`, MX, SPF/DKIM). This site only links to those subdomains.
+4. Redirect `www` to the apex (or the other way around) so there is a single canonical host. The site declares `https://atajolab.com.ar` in canonical URLs and the sitemap.
 
 ## Headers and redirects
 
@@ -59,7 +59,7 @@ A strict Content-Security-Policy is still pending: Next injects inline scripts (
 - [ ] Review the `*.pages.dev` URL on a phone and a computer, in both languages.
 - [ ] Confirm `atajolab.tools@gmail.com` is the final contact address.
 - [ ] If AtajoLab QR sales are open and the price should be shown, set `price` and `currency` in `src/data/microapps.ts`.
-- [ ] Add the site to Google Search Console and submit `https://atajolab.dev/sitemap.xml`.
+- [ ] Add the site to Google Search Console and submit `https://atajolab.com.ar/sitemap.xml` (and keep the `atajolab.dev` property to watch the 301s).
 
 
 See `docs/redesign/13-publicacion-y-rollback.md` for the exact publish and rollback steps of the redesign.
