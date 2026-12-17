@@ -346,7 +346,7 @@ export const workSources: WorkSource[] = [
       alt: { es: "Panel de asesores de Adhera con datos ficticios.", en: "Adhera advisor dashboard with fictional data." },
     },
     page: { kind: "project", id: "adhera" },
-    external: "https://adhera.atajolab.dev",
+    external: "https://adhera.atajolab.com.ar",
     tone: "paper",
   },
   {

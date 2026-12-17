@@ -107,7 +107,7 @@ export const projectSources: ProjectSource[] = [
     links: [
       {
         label: { es: "Probar la demo", en: "Try the demo" },
-        href: "https://adhera.atajolab.dev",
+        href: "https://adhera.atajolab.com.ar",
         note: {
           es: "La demo está en un servidor que se suspende cuando no tiene visitas. La primera carga puede tardar hasta un minuto.",
           en: "The demo runs on a server that sleeps when idle. The first load can take up to a minute.",

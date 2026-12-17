@@ -26,7 +26,7 @@ function app(overrides: Partial<Microapp>): Microapp {
 }
 
 test("free and available with app → use-free", () => {
-  const cta = getMicroappCta(app({ appUrl: "https://x.atajolab.dev" }));
+  const cta = getMicroappCta(app({ appUrl: "https://x.atajolab.com.ar" }));
   assert.equal(cta.kind, "use-free");
   assert.ok(isActionableCta(cta));
 });
