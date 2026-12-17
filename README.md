@@ -1,13 +1,13 @@
 # AtajoLab
 
-[![Site](https://img.shields.io/badge/site-atajolab.dev-0B6E4F?style=flat-square)](https://atajolab.dev)
+[![Site](https://img.shields.io/badge/site-atajolab.com.ar-0B6E4F?style=flat-square)](https://atajolab.com.ar)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Bun](https://img.shields.io/badge/Bun-1.4-FBF0DF?style=flat-square&logo=bun&logoColor=black)](https://bun.sh)
 
-Sitio oficial de **[AtajoLab](https://atajolab.dev)**: un estudio argentino que crea **herramientas web simples** (microapps) y **software a medida** para comercios, profesionales y pymes.
+Sitio oficial de **[AtajoLab](https://atajolab.com.ar)**: un estudio argentino que crea **herramientas web simples** (microapps) y **software a medida** para comercios, profesionales y pymes.
 
 > *Tu negocio puede funcionar mejor. Nosotros te ayudamos.*
 
@@ -149,13 +149,13 @@ Sumá una entrada en `src/data/microapps.ts` con textos en ambos idiomas. El cat
 
 ## Deploy
 
-El sitio se construye para hosting estático. Detalle en [`docs/DEPLOY.md`](docs/DEPLOY.md) (Cloudflare Pages + dominio `atajolab.dev`).
+El sitio se construye para hosting estático. Detalle en [`docs/DEPLOY.md`](docs/DEPLOY.md) (Cloudflare Pages + dominio `atajolab.com.ar` (y `atajolab.dev` como alias con redirección)).
 
 ---
 
 ## Enlaces
 
-- Sitio: [atajolab.dev](https://atajolab.dev)
+- Sitio: [atajolab.com.ar](https://atajolab.com.ar)
 - Contacto: [atajolab.tools@gmail.com](mailto:atajolab.tools@gmail.com)
 
 Hecho en Argentina.

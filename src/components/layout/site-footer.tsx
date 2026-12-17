@@ -90,7 +90,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <p>
             © {year} AtajoLab · {c.footer.madeIn}
           </p>
-          <p>atajolab.dev</p>
+          <p>atajolab.com.ar</p>
         </div>
       </div>
     </footer>
