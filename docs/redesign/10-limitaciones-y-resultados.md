@@ -23,7 +23,7 @@ Resultados crudos: `docs/redesign/lighthouse/`. Evidencias de interacción: `doc
 - **El formulario no envía**: sitio estático; abre el cliente de correo.
 - **Video**: portfolio audiovisual real inexistente; solo showreel generado (WebM, sin MP4 por falta de FFmpeg).
 - Las páginas de producto (`/microapps/<slug>/`) conservan su composición anterior con los colores nuevos.
-- Cobertura de NK Studio parcial (ver 01). Costos: verificar que `costos.atajolab.dev` esté desplegado.
+- Cobertura de NK Studio parcial (ver 01). Costos: verificar que `costos.atajolab.com.ar` esté desplegado.
 - Código muerto: `src/data/services.ts` quedó sin uso en la UI (lo usan tests).
 - `docs/redesign/` pesa ~20 MB por capturas y videos.
 - Los cambios están en la rama sin commit.

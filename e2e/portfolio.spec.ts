@@ -24,7 +24,7 @@ test("every project tile leads to a case study, a product page or a live site", 
   for (const href of hrefs) expect(href, "tile link").toMatch(/^(\/es\/|https:\/\/)/);
   expect(hrefs).toContain("/es/proyectos/adhera/");
   expect(hrefs).toContain("/es/microapps/agendia/");
-  expect(hrefs).toContain("https://tienda.atajolab.dev/");
+  expect(hrefs).toContain("https://tienda.atajolab.com.ar/");
 });
 
 test("a case study shows the problem, real screenshots, stack and honest disclaimers", async ({ page }) => {

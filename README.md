@@ -22,7 +22,7 @@ AtajoLab ofrece dos líneas de trabajo:
 | Línea | Qué es | Ejemplo |
 | --- | --- | --- |
 | **Biblioteca de microapps** | Herramientas enfocadas (gratuitas, pago único o suscripción). Cada una vive en su propio subdominio; este sitio las lista y enlaza. | [AtajoLab QR](https://qr.atajolab.com.ar), [AtajoLab Presupuestos](https://presupuestos.atajolab.com.ar), [Agendia](https://agendia.atajolab.com.ar) |
-| **Desarrollo a medida** | Apps web, sistemas de gestión, automatizaciones, integraciones, paneles e herramientas internas, con casos reales. | [Adhera](https://adhera.atajolab.dev) |
+| **Desarrollo a medida** | Apps web, sistemas de gestión, automatizaciones, integraciones, paneles e herramientas internas, con casos reales. | [Adhera](https://adhera.atajolab.com.ar) |
 | **Tienda física** | Productos QR y NFC personalizados (sitio aparte). | [tienda.atajolab.com.ar](https://tienda.atajolab.com.ar) |
 
 ---
@@ -149,13 +149,13 @@ Sumá una entrada en `src/data/microapps.ts` con textos en ambos idiomas. El cat
 
 ## Deploy
 
-El sitio se construye para hosting estático. Detalle en [`docs/DEPLOY.md`](docs/DEPLOY.md) (Cloudflare Pages + dominio `atajolab.com.ar` (y `atajolab.dev` como alias con redirección)).
+El sitio se construye para hosting estático. Detalle en [`docs/DEPLOY.md`](docs/DEPLOY.md) (Cloudflare Pages + dominio `atajolab.com.ar` (y `atajolab.com.ar` como alias con redirección)).
 
 ---
 
 ## Enlaces
 
 - Sitio: [atajolab.com.ar](https://atajolab.com.ar)
-- Contacto: [atajolab.tools@gmail.com](mailto:atajolab.tools@gmail.com)
+- Contacto: [contacto@atajolab.com.ar](mailto:contacto@atajolab.com.ar)
 
 Hecho en Argentina.

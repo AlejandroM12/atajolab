@@ -1,4 +1,4 @@
-# 03 · Auditoría de la web anterior (https://atajolab.dev, rama `main`)
+# 03 · Auditoría de la web anterior (https://atajolab.com.ar, rama `main`)
 
 Capturas en [`screens/before/`](screens/before) (escritorio 1440 y móvil 390, pliegue y página completa). Medido el 11/12/2026 sobre el sitio publicado.
 

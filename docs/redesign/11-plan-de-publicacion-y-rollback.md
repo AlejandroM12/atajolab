@@ -3,7 +3,7 @@
 ## Publicación
 1. Commitear la rama `redesign/nk-inspired` y abrir PR contra `main`; revisión humana.
 2. `bun run check` (lint, tipos, unitarias, build, export, E2E) en CI.
-3. Confirmar: número de WhatsApp (opcional), CV, estado de `costos.atajolab.dev`.
+3. Confirmar: número de WhatsApp (opcional), CV, estado de `costos.atajolab.com.ar`.
 4. Desplegar primero como *preview* de Cloudflare Pages y revisar `/es/`, `/en/`, `/sitemap.xml`, `/reel/`.
 5. Merge a `main` → deploy de producción según `docs/DEPLOY.md`.
 6. Enviar el sitemap nuevo a Search Console y vigilar 2–4 semanas títulos, impresiones y 404.

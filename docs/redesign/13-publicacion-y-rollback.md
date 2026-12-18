@@ -1,6 +1,6 @@
 # 13 · Publicación y rollback (preparado, NO ejecutado)
 
-Hosting real: **Cloudflare Pages** (confirmado por las cabeceras de `atajolab.dev`: `Server: cloudflare`, `x-frame-options`, `permissions-policy`; el sitio sirve `_headers` y `_redirects`). No hay Docker, Caddy ni variables de entorno de runtime: el sitio es un export estático (`out/`) y el formulario de contacto abre el correo del visitante (`mailto:`), sin backend.
+Hosting real: **Cloudflare Pages** (confirmado por las cabeceras de `atajolab.com.ar`: `Server: cloudflare`, `x-frame-options`, `permissions-policy`; el sitio sirve `_headers` y `_redirects`). No hay Docker, Caddy ni variables de entorno de runtime: el sitio es un export estático (`out/`) y el formulario de contacto abre el correo del visitante (`mailto:`), sin backend.
 
 ## Qué se publica
 - `bun run build` → `out/` (≈ 17 MB: HTML, JS/CSS con hash, 38 fotos de demo ≈ 2,4 MB, imágenes de productos, íconos, `og-es.png`, `og-en.png`, `manifest.webmanifest`, `sitemap.xml`, `robots.txt`, `_headers`, `_redirects`).
@@ -16,8 +16,8 @@ Hosting real: **Cloudflare Pages** (confirmado por las cabeceras de `atajolab.de
 1. Merge a `main` (o deploy manual: `bunx wrangler@4 pages deploy out --project-name atajolab`).
 2. Cloudflare Pages construye con `bun install --frozen-lockfile && bun run build`, salida `out`, `BUN_VERSION=1.4.4`, `NODE_VERSION=22`.
 3. Revisar primero la URL `*.pages.dev` del despliegue: `/es/`, `/en/`, `/es/proyectos/legalai/` (debe ir a `/es/proyectos/`), `/sitemap.xml`, `/og-es.png`, `/favicon.ico`, `/manifest.webmanifest`.
-4. Promover a producción. Purgar caché de `atajolab.dev` solo si se ven archivos viejos (`/og.png`, `/icon.svg`).
-5. Search Console: reenviar `https://atajolab.dev/sitemap.xml` y vigilar 2–4 semanas impresiones, títulos y 404.
+4. Promover a producción. Purgar caché de `atajolab.com.ar` solo si se ven archivos viejos (`/og.png`, `/icon.svg`).
+5. Search Console: reenviar `https://atajolab.com.ar/sitemap.xml` y vigilar 2–4 semanas impresiones, títulos y 404.
 6. Vistas previas sociales: forzar re-lectura en el depurador de Facebook/LinkedIn (las plataformas cachean la imagen anterior).
 
 ## Rollback

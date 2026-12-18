@@ -8,13 +8,13 @@ Relevado en `C:\Users\axel_\Projects\` (34 carpetas) y en este repositorio. **Se
 
 | Producto | Repo local | Sitio | Material disponible | En la web nueva |
 | --- | --- | --- | --- | --- |
-| **AtajoLab QR** | `atajolab-google-qr`, `atajolab-qr-fix` | qr.atajolab.dev | 12 capturas (`public/images/microapps/atajolab-qr`), imágenes sociales ES/EN | Proyecto, producto, reel |
-| **AtajoLab Presupuestos** | `presupuestos` | presupuestos.atajolab.dev | 3 capturas | Proyecto, producto, reel |
-| **Calculadora de costos y precios** | `atajolab-costos` | costos.atajolab.dev | 5 capturas | Proyecto, producto |
-| **Agendia** | `turnos-app` | agendia.atajolab.dev | 3 capturas; planes ARS 9.900 / 19.900 publicados en su sitio | Proyecto, producto, reel |
-| **AtajoLab Shop** | `atajolab-shop` | tienda.atajolab.dev | render oficial | Proyecto, producto, reel |
+| **AtajoLab QR** | `atajolab-google-qr`, `atajolab-qr-fix` | qr.atajolab.com.ar | 12 capturas (`public/images/microapps/atajolab-qr`), imágenes sociales ES/EN | Proyecto, producto, reel |
+| **AtajoLab Presupuestos** | `presupuestos` | presupuestos.atajolab.com.ar | 3 capturas | Proyecto, producto, reel |
+| **Calculadora de costos y precios** | `atajolab-costos` | costos.atajolab.com.ar | 5 capturas | Proyecto, producto |
+| **Agendia** | `turnos-app` | agendia.atajolab.com.ar | 3 capturas; planes ARS 9.900 / 19.900 publicados en su sitio | Proyecto, producto, reel |
+| **AtajoLab Shop** | `atajolab-shop` | tienda.atajolab.com.ar | render oficial | Proyecto, producto, reel |
 
-> **Discrepancia a verificar antes de publicar**: el README de `atajolab-costos` dice "No desplegada. Dominio previsto: costos.atajolab.dev", pero el sitio actual (commit `6b6def2`) ya lo publica como disponible. La web nueva respeta el dato vigente del catálogo; confirmar que `costos.atajolab.dev` responde.
+> **Discrepancia a verificar antes de publicar**: el README de `atajolab-costos` dice "No desplegada. Dominio previsto: costos.atajolab.com.ar", pero el sitio actual (commit `6b6def2`) ya lo publica como disponible. La web nueva respeta el dato vigente del catálogo; confirmar que `costos.atajolab.com.ar` responde.
 
 ### Demo propia de desarrollo a medida
 

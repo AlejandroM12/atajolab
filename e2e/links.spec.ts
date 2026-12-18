@@ -27,6 +27,6 @@ test("every internal link on the main pages answers 200 and external links are s
   }
   // The destinations we promise are the ones we link to.
   expect([...external.keys()]).toEqual(
-    expect.arrayContaining(["https://tienda.atajolab.dev/", "https://www.linkedin.com/in/morelalejandro/", "https://github.com/AlejandroM12"]),
+    expect.arrayContaining(["https://tienda.atajolab.com.ar/", "https://www.linkedin.com/in/morelalejandro/", "https://github.com/AlejandroM12"]),
   );
 });

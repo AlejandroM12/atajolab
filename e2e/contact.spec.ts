@@ -34,7 +34,7 @@ test("the contact form validates, then composes a complete email", async ({ page
   const href = await page.evaluate(() => (window as unknown as { __mailto: string }).__mailto);
   const url = new URL(href);
   expect(url.protocol).toBe("mailto:");
-  expect(decodeURIComponent(url.pathname)).toBe("atajolab.tools@gmail.com");
+  expect(decodeURIComponent(url.pathname)).toBe("contacto@atajolab.com.ar");
   expect(url.searchParams.get("subject")).toBe("Inquiry: Video & motion");
   const body = url.searchParams.get("body") ?? "";
   expect(body).toContain("Hi, I'm Ana Pérez.");
@@ -54,6 +54,6 @@ test("the contact form keeps what the visitor wrote when the topic changes", asy
 
 test("the direct email link is real and WhatsApp is not shown until a number is confirmed", async ({ page }) => {
   await page.goto("/es/contacto/");
-  await expect(page.locator("aside").getByRole("link", { name: "atajolab.tools@gmail.com" })).toHaveAttribute("href", "mailto:atajolab.tools@gmail.com");
+  await expect(page.locator("aside").getByRole("link", { name: "contacto@atajolab.com.ar" })).toHaveAttribute("href", "mailto:contacto@atajolab.com.ar");
   await expect(page.getByText(/WhatsApp/i)).toHaveCount(0);
 });

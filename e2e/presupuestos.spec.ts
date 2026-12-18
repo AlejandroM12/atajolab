@@ -1,6 +1,6 @@
 import { test, expect } from "./fixtures";
 
-const site = "https://presupuestos.atajolab.dev";
+const site = "https://presupuestos.atajolab.com.ar";
 
 const copy = {
   es: {
