@@ -249,3 +249,35 @@ test("the photographs of the demos carry no text alternative noise and the page 
   assert.ok(existsSync(join(outDir, "images", "demo")));
   assert.ok(!existsSync(join(outDir, "images", "projects", "legalai")));
 });
+
+test("Adhera is presented as a custom project with a lazy video demonstration, not as a public demo", () => {
+  for (const [route, button, play] of [
+    ["/es/proyectos/adhera/", "Ver demostración", "Reproducir la demostración"],
+    ["/en/projects/adhera/", "View demonstration", "Play the demonstration"],
+  ]) {
+    const html = read(route);
+    assert.ok(html.includes('href="#demostracion"') && html.includes(button), `${route}: button`);
+    assert.ok(html.includes(play), `${route}: play button`);
+    assert.ok(html.includes("/images/projects/adhera/video-poster.webp"), `${route}: poster`);
+    assert.ok(html.includes('"@type":"VideoObject"'), `${route}: VideoObject`);
+    assert.ok(!html.includes("<video"), `${route}: the video element is only created on play`);
+    assert.ok(!/adhera\.atajolab\.(dev|com\.ar)/.test(html), `${route}: no link to a public demo`);
+    assert.ok(!/Probar la demo|Try the demo|Demo funcional|Working demo/.test(html), `${route}: old demo wording`);
+  }
+  for (const file of ["adhera-demo-es.mp4", "adhera-demo-es.webm", "adhera-demo-en.mp4", "adhera-demo-en.webm"]) {
+    assert.ok(existsSync(join(outDir, "videos", "adhera", file)), file);
+  }
+});
+
+test("the home highlights Agendia first, then AtajoLab Shop and AtajoLab QR", () => {
+  for (const [route, names] of [
+    ["/es/", ["Agendia", "AtajoLab Shop", "AtajoLab QR"]],
+    ["/en/", ["Agendia", "AtajoLab Shop", "AtajoLab QR"]],
+  ] as const) {
+    const html = read(route);
+    const section = html.slice(html.indexOf('aria-labelledby="works-title"'));
+    const found = names.map((name) => section.indexOf(`>${name}</h3>`));
+    assert.ok(found.every((i) => i > 0) && found[0] < found[1] && found[1] < found[2], route);
+    assert.ok(!section.slice(0, section.indexOf("</section>")).includes(">Adhera</h3>"), `${route}: Adhera is not in the home highlights`);
+  }
+});

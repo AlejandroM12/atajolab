@@ -197,7 +197,7 @@ export const en: Dictionary = {
     },
     caseStudy: {
       eyebrow: "See what we can build",
-      badge: "Working demo",
+      badge: "Custom project",
       headline: "A simpler way to manage prospects and interviews",
       intro:
         "When lots of people sign up, asking the same questions one by one takes time and the details end up scattered across messages. Adhera shows how to organize it: each prospect completes an online pre-interview and the team manages everything from one dashboard.",
@@ -207,7 +207,7 @@ export const en: Dictionary = {
         "Whoever handles them sees every request organized in one dashboard.",
         "You can add notes, assign owners and schedule interviews.",
       ],
-      note: "Adhera is a demonstration built to show the kind of custom solution we can develop. It is not a product for sale or an implementation for a client.",
+      note: "Adhera is a portfolio project built to show the kind of custom solution we can develop. It is not a product for sale or an implementation for a client.",
       cta: "See the project",
       allProjects: "See all projects",
     },
@@ -338,7 +338,7 @@ export const en: Dictionary = {
     examples: "Examples",
     processEyebrow: "How we work",
     processTitle: "From your idea to a solution in use",
-    exampleLabel: "A demo of what we can build",
+    exampleLabel: "A project showing what we can build",
     exampleTitle: "Adhera: online pre-interviews and a dashboard for advisors",
     exampleCta: "See the project",
     bannerTitle: "Tell us what you want to solve",
@@ -348,13 +348,13 @@ export const en: Dictionary = {
   projects: {
     metaTitle: "Projects",
     metaDescription:
-      "AtajoLab projects: Adhera, a pre-interview platform for membership enrollment, and AtajoLab QR, a tool to create QR codes with a ready-to-use design.",
+      "AtajoLab projects: Agendia, AtajoLab Shop and AtajoLab QR, plus Adhera, a custom platform for conversational pre-interviews with a video demonstration.",
     eyebrow: "Projects",
     title: "What we've built",
     description:
       "Custom solutions and tools of our own. For each one we explain the problem it solves, how it works and, at the end, the technology behind it.",
     listLabel: "Project list",
-    kinds: { CUSTOM_DEVELOPMENT: "Working demo" },
+    kinds: { CUSTOM_DEVELOPMENT: "Custom project" },
     stack: "Technology",
     viewCase: "See the project",
     bannerTitle: "Want something like this for your business?",
@@ -364,6 +364,11 @@ export const en: Dictionary = {
     highlights: "What it does",
     stack: "Technology",
     screenshots: "Screenshots",
+    viewDemonstration: "View demonstration",
+    demoEyebrow: "Demonstration",
+    demoStepsTitle: "What the video shows",
+    demoPlay: "Play the demonstration",
+    demoNote: "All data shown in the video is fictional. The software interface is in Spanish.",
     viewMicroapp: "See the tool",
     microappTitle: "You can use it too",
     microappText: (name: string) =>

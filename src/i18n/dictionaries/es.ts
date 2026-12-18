@@ -202,7 +202,7 @@ export const es = {
     },
     caseStudy: {
       eyebrow: "Conocé lo que podemos crear",
-      badge: "Demo funcional",
+      badge: "Proyecto a medida",
       headline: "Una forma más simple de gestionar interesados y entrevistas",
       intro:
         "Cuando se anota mucha gente, repetir las mismas preguntas una por una lleva tiempo y los datos quedan desparramados en mensajes. Adhera muestra cómo se puede ordenar: cada interesado completa una preentrevista online y el equipo lo gestiona todo desde un panel.",
@@ -212,7 +212,7 @@ export const es = {
         "Quien atiende ve todas las solicitudes ordenadas en un panel.",
         "Se pueden dejar notas, asignar responsables y agendar entrevistas.",
       ],
-      note: "Adhera es una demostración hecha para mostrar el tipo de solución a medida que podemos desarrollar. No es un producto a la venta ni una implementación para un cliente.",
+      note: "Adhera es un proyecto de portfolio hecho para mostrar el tipo de solución a medida que podemos desarrollar. No es un producto a la venta ni una implementación para un cliente.",
       cta: "Ver el proyecto",
       allProjects: "Ver todos los proyectos",
     },
@@ -344,7 +344,7 @@ export const es = {
     examples: "Ejemplos",
     processEyebrow: "Cómo trabajamos",
     processTitle: "De tu idea a una solución en uso",
-    exampleLabel: "Una demo de lo que podemos crear",
+    exampleLabel: "Un proyecto de lo que podemos crear",
     exampleTitle: "Adhera: preentrevistas online y un panel para los asesores",
     exampleCta: "Ver el proyecto",
     bannerTitle: "Contanos qué querés resolver",
@@ -354,13 +354,13 @@ export const es = {
   projects: {
     metaTitle: "Proyectos",
     metaDescription:
-      "Proyectos de AtajoLab: Adhera, una plataforma de preentrevistas para procesos de afiliación, y AtajoLab QR, una herramienta para crear códigos QR con diseño listo para usar.",
+      "Proyectos de AtajoLab: Agendia, AtajoLab Shop y AtajoLab QR, junto con Adhera, una plataforma a medida de preentrevistas conversacionales con demostración en video.",
     eyebrow: "Proyectos",
     title: "Lo que ya construimos",
     description:
       "Soluciones a medida y herramientas propias. De cada una contamos qué problema resuelve, cómo funciona y, al final, con qué tecnologías está hecha.",
     listLabel: "Lista de proyectos",
-    kinds: { CUSTOM_DEVELOPMENT: "Demo funcional" },
+    kinds: { CUSTOM_DEVELOPMENT: "Proyecto a medida" },
     stack: "Tecnologías",
     viewCase: "Ver el proyecto",
     bannerTitle: "¿Querés algo parecido para tu negocio?",
@@ -370,6 +370,11 @@ export const es = {
     highlights: "Qué hace",
     stack: "Tecnologías",
     screenshots: "Capturas",
+    viewDemonstration: "Ver demostración",
+    demoEyebrow: "Demostración",
+    demoStepsTitle: "Qué se ve en el video",
+    demoPlay: "Reproducir la demostración",
+    demoNote: "Todos los datos que se ven en el video son ficticios.",
     viewMicroapp: "Ver la herramienta",
     microappTitle: "También podés usarla vos",
     microappText: (name: string) =>

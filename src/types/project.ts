@@ -10,6 +10,21 @@ export interface ProjectLink {
   note?: string;
 }
 
+/** A recorded walkthrough of the real software (fictional data), hosted with the site. */
+export interface ProjectVideo {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  /** Length in seconds, for structured data and the player label. */
+  duration: number;
+  title: string;
+  description: string;
+  /** What the viewer sees, in order. Doubles as a text alternative. */
+  steps: string[];
+  posterAlt: string;
+}
+
 export interface ProjectSection {
   title: string;
   paragraphs: string[];
@@ -41,6 +56,7 @@ export interface Project extends ProjectBase {
   /** Important clarifications (fictional data, simulated channels). */
   disclaimers: string[];
   seoDescription?: string;
+  video?: ProjectVideo;
 }
 
 /** A project as written in `src/data/projects.ts`, in both languages. */
@@ -54,4 +70,15 @@ export interface ProjectSource extends ProjectBase {
   links: { label: Localized<string>; href: string; note?: Localized<string> }[];
   disclaimers: Localized<string[]>;
   seoDescription?: Localized<string>;
+  video?: {
+    src: Localized<string>;
+    poster: string;
+    width: number;
+    height: number;
+    duration: number;
+    title: Localized<string>;
+    description: Localized<string>;
+    steps: Localized<string[]>;
+    posterAlt: Localized<string>;
+  };
 }

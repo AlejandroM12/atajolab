@@ -14,6 +14,8 @@
 # Photographs, brand files and icons keep their names, so they get a shorter cache.
 /images/*
   Cache-Control: public, max-age=2592000
+/videos/*
+  Cache-Control: public, max-age=2592000
 /brand/*
   Cache-Control: public, max-age=604800
 /og-*.png

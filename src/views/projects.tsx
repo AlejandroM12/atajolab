@@ -32,7 +32,7 @@ export function ProjectsView({ locale }: { locale: Locale }) {
         dim={t.dim}
         lead={t.note}
         theme={areaThemes.web}
-        aside={<CoverFan works={works.filter((w) => ["shop", "adhera", "atajolab-qr"].includes(w.id))} />}
+        aside={<CoverFan works={["agendia", "shop", "atajolab-qr"].map((id) => works.find((w) => w.id === id)!)} />}
         breadcrumbs={{
           label: dict.a11y.breadcrumb,
           items: [{ label: dict.nav.home, href: pagePath("home", locale) }, { label: c.nav.projects }],

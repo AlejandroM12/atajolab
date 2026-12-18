@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { Locale } from "@/i18n/config";
+import { htmlLang, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getCopy } from "@/data/copy";
 import { microappPath, pagePath, projectPaths } from "@/i18n/routes";
 import { getProjects, projectSources } from "@/data/projects";
 import { getMicroapps } from "@/data/microapps";
-import { pageMetadata } from "@/lib/metadata";
+import { absoluteUrl, pageMetadata } from "@/lib/metadata";
 import { displayHost } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
@@ -16,6 +16,8 @@ import { BrowserFrame } from "@/components/shared/browser-frame";
 import { ColdStartNote } from "@/components/shared/cold-start-note";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { ProjectDisclaimers } from "@/components/projects/project-disclaimers";
+import { ProjectVideo } from "@/components/projects/project-video";
+import { JsonLd } from "@/components/shared/json-ld";
 import { MicroappCard } from "@/components/microapps/microapp-card";
 import { Lines } from "@/components/motion/text";
 
@@ -51,8 +53,25 @@ export function ProjectDetailView({ slug, locale }: { slug: string; locale: Loca
   const microapp = project.microappId ? getMicroapps(locale).find((app) => app.id === project.microappId) : undefined;
   const kind = (dict.projects.kinds as Record<string, string | undefined>)[project.kind];
 
+  const video = project.video;
+
   return (
     <>
+      {video && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            name: video.title,
+            description: video.description,
+            thumbnailUrl: absoluteUrl(video.poster),
+            contentUrl: absoluteUrl(video.src),
+            uploadDate: "2026-12-18",
+            duration: `PT${video.duration}S`,
+            inLanguage: htmlLang[locale],
+          }}
+        />
+      )}
       <header className="tone-dark relative overflow-hidden">
         <div className="wrap relative pt-[calc(var(--header-h)+3rem)] pb-16 sm:pt-[calc(var(--header-h)+5rem)] sm:pb-24">
           <Breadcrumbs
@@ -90,12 +109,17 @@ export function ProjectDetailView({ slug, locale }: { slug: string; locale: Loca
             </div>
           </div>
 
-          {(project.links.length > 0 || microapp) && (
+          {(project.links.length > 0 || microapp || video) && (
             <div
               className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
               data-reveal=""
               style={{ "--d": 350 } as React.CSSProperties}
             >
+              {video && (
+                <ButtonLink href="#demostracion" locale={locale} size="lg" icon={<span aria-hidden="true">↓</span>}>
+                  {t.viewDemonstration}
+                </ButtonLink>
+              )}
               {project.links.map((link) => (
                 <ButtonLink key={link.href} href={link.href} locale={locale} size="lg">
                   {link.label}
@@ -106,7 +130,7 @@ export function ProjectDetailView({ slug, locale }: { slug: string; locale: Loca
                   href={microappPath(microapp.slug, locale)}
                   locale={locale}
                   size="lg"
-                  variant={project.links.length > 0 ? "outline-inverted" : "primary"}
+                  variant={project.links.length > 0 || video ? "outline-inverted" : "primary"}
                   icon={<span aria-hidden="true">→</span>}
                 >
                   {t.viewMicroapp}
@@ -134,6 +158,41 @@ export function ProjectDetailView({ slug, locale }: { slug: string; locale: Loca
           )}
         </div>
       </header>
+
+      {video && (
+        <section id="demostracion" aria-labelledby="demo-title" className="tone-paper sheet scroll-mt-[calc(var(--header-h)+1rem)] pt-20 sm:pt-28">
+          <div className="wrap">
+            <p className="label mb-4 text-muted">/ {t.demoEyebrow}</p>
+            <Lines id="demo-title" as="h2" className="t-lg" lines={[video.title]} />
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft sm:text-xl" data-reveal="">
+              {video.description}
+            </p>
+            <div className="mt-10 grid gap-10 lg:grid-cols-[1.7fr_0.8fr] lg:gap-14" data-reveal="">
+              <ProjectVideo
+                src={video.src}
+                poster={video.poster}
+                posterAlt={video.posterAlt}
+                width={video.width}
+                height={video.height}
+                title={video.title}
+                playLabel={t.demoPlay}
+              />
+              <div>
+                <p className="label mb-4 text-muted">/ {t.demoStepsTitle}</p>
+                <ol className="border-b border-line">
+                  {video.steps.map((step, index) => (
+                    <li key={step} className="flex items-baseline gap-4 border-t border-line py-3">
+                      <span className="label w-7 shrink-0 text-muted">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="text-base leading-snug">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            {t.demoNote && <p className="label mt-6 text-muted">{t.demoNote}</p>}
+          </div>
+        </section>
+      )}
 
       <section aria-label={project.name} className="tone-paper sheet py-20 sm:py-32">
         <div className="wrap space-y-20 sm:space-y-32">

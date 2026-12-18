@@ -33,7 +33,7 @@ export function homeMetadata(locale: Locale): Metadata {
   });
 }
 
-const HOME_WORKS = ["shop", "adhera", "atajolab-qr"];
+const HOME_WORKS = ["agendia", "shop", "atajolab-qr"];
 
 export function HomeView({ locale }: { locale: Locale }) {
   const c = getCopy(locale);

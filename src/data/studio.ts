@@ -324,10 +324,13 @@ export const workSources: WorkSource[] = [
     areas: ["software", "web"],
     tagline: { es: "Turnos online y recordatorios automáticos.", en: "Online booking and automatic reminders." },
     cover: {
-      src: "/images/microapps/agendia/agenda.webp",
-      width: 1152,
-      height: 1182,
-      alt: { es: "Agenda de Agendia con los turnos del día.", en: "Agendia schedule with the day's appointments." },
+      src: "/images/microapps/agendia/agenda-equipo.webp",
+      width: 1600,
+      height: 1100,
+      alt: {
+        es: "Agenda de Agendia con los turnos de tres profesionales de una barbería de ejemplo, en una sola vista. Datos ficticios.",
+        en: "Agendia schedule showing the appointments of three professionals at a sample barbershop in a single view. Fictional data.",
+      },
     },
     page: { kind: "microapp", id: "agendia" },
     external: "https://agendia.atajolab.com.ar",
@@ -346,7 +349,6 @@ export const workSources: WorkSource[] = [
       alt: { es: "Panel de asesores de Adhera con datos ficticios.", en: "Adhera advisor dashboard with fictional data." },
     },
     page: { kind: "project", id: "adhera" },
-    external: "https://adhera.atajolab.com.ar",
     tone: "paper",
   },
   {

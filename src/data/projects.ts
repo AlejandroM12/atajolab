@@ -10,12 +10,12 @@ export const projectSources: ProjectSource[] = [
     name: "Adhera",
     kind: "CUSTOM_DEVELOPMENT",
     summary: {
-      es: "Plataforma de preentrevistas para procesos de afiliación, con cuestionarios configurables y un panel de gestión para asesores.",
-      en: "A pre-interview platform for membership enrollment, with configurable questionnaires and a management dashboard for advisors.",
+      es: "Plataforma a medida de preentrevistas conversacionales, con cuestionarios configurables y un panel de gestión para asesores.",
+      en: "A custom platform for conversational pre-interviews, with configurable questionnaires and a management dashboard for advisors.",
     },
     description: {
-      es: "Adhera es una plataforma de preentrevistas para procesos de afiliación. Combina cuestionarios conversacionales con respuestas condicionales, seguimiento de interesados y un panel de gestión para asesores.",
-      en: "Adhera is a pre-interview platform for membership enrollment. It combines conversational questionnaires with conditional logic, prospect follow-up and a management dashboard for advisors.",
+      es: "Adhera es un proyecto de AtajoLab que muestra cómo desarrollamos plataformas digitales a medida: un sistema conversacional que guía al interesado en una preentrevista y un panel de gestión para que el equipo organice solicitudes, seguimiento y entrevistas.",
+      en: "Adhera is an AtajoLab project that shows how we build custom digital platforms: a conversational system that guides each prospect through a pre-interview, and a management dashboard where the team organizes applications, follow-up and interviews.",
     },
     sections: {
       es: [
@@ -104,32 +104,65 @@ export const projectSources: ProjectSource[] = [
         caption: { es: "Observaciones y aclaraciones del asesor.", en: "Advisor notes and clarifications." },
       },
     ],
-    links: [
-      {
-        label: { es: "Probar la demo", en: "Try the demo" },
-        href: "https://adhera.atajolab.com.ar",
-        note: {
-          es: "La demo está en un servidor que se suspende cuando no tiene visitas. La primera carga puede tardar hasta un minuto.",
-          en: "The demo runs on a server that sleeps when idle. The first load can take up to a minute.",
-        },
-      },
-    ],
+    links: [],
     disclaimers: {
       es: [
-        "La demo pública simula una conversación de WhatsApp desde el navegador. No está conectada a WhatsApp.",
-        "Todos los nombres y datos que aparecen en la demo y en estas capturas son ficticios.",
-        "Adhera es una demostración creada por AtajoLab. No es una implementación para un cliente ni un producto a la venta.",
+        "El video muestra el funcionamiento real de la plataforma. En la demostración la conversación se simula en el navegador y no envía mensajes de WhatsApp.",
+        "Todos los nombres y datos que aparecen en el video y en estas capturas son ficticios.",
+        "Adhera es un proyecto de portfolio de AtajoLab. No es una implementación para un cliente ni un producto a la venta.",
       ],
       en: [
-        "The public demo simulates a WhatsApp conversation in the browser. It is not connected to WhatsApp.",
-        "All names and data shown in the demo and in these screenshots are fictional.",
-        "Adhera is a demonstration created by AtajoLab. It is not an implementation for a client or a product for sale.",
+        "The video shows the platform actually running. In the demonstration the conversation is simulated in the browser and no WhatsApp messages are sent.",
+        "All names and data shown in the video and in these screenshots are fictional.",
+        "Adhera is an AtajoLab portfolio project. It is not an implementation for a client or a product for sale.",
       ],
     },
     featured: true,
     seoDescription: {
-      es: "Demo funcional: Adhera, una plataforma para gestionar preentrevistas de afiliación, con un panel para asesores.",
-      en: "Working demo: Adhera, a platform for managing membership pre-interviews, with a dashboard for advisors.",
+      es: "Adhera: plataforma a medida de preentrevistas conversacionales con panel de gestión para asesores. Incluye una demostración en video.",
+      en: "Adhera: a custom platform for conversational pre-interviews with a management dashboard for advisors. Includes a video demonstration.",
+    },
+    video: {
+      src: { es: "/videos/adhera/adhera-demo-es.mp4", en: "/videos/adhera/adhera-demo-en.mp4" },
+      poster: "/images/projects/adhera/video-poster.webp",
+      width: 1280,
+      height: 784,
+      duration: 55,
+      title: { es: "Demostración de Adhera", en: "Adhera demonstration" },
+      description: {
+        es: "Recorrido de 55 segundos por Adhera en funcionamiento: la preentrevista conversacional, el panel de asesores, las solicitudes, el seguimiento y las entrevistas. Grabado del software real, con datos ficticios.",
+        en: "A 55-second walkthrough of Adhera running: the conversational pre-interview, the advisor dashboard, applications, follow-up and interviews. Recorded from the real software, with fictional data.",
+      },
+      steps: {
+        es: [
+          "El interesado conversa con el asistente, como en WhatsApp.",
+          "Cada respuesta se valida y la preentrevista se puede retomar.",
+          "Las preguntas se adaptan a lo que responde.",
+          "El equipo de asesores ingresa a su panel.",
+          "El resumen comercial muestra solicitudes nuevas, pendientes y entrevistas.",
+          "Cada solicitud llega ordenada, lista para revisar y asignar.",
+          "La ficha reúne el perfil, las respuestas y el historial.",
+          "Se gestiona el estado, el asesor responsable, las notas y las entrevistas.",
+          "La agenda reúne las próximas entrevistas del equipo.",
+          "Los cuestionarios se editan y se publican por versiones.",
+        ],
+        en: [
+          "The prospect chats with the assistant, just like on WhatsApp.",
+          "Every answer is validated and the pre-interview can be resumed.",
+          "Questions adapt to the answers.",
+          "The advisor team signs in to their dashboard.",
+          "The business overview shows new requests, pending reviews and interviews.",
+          "Every request arrives organized, ready to review and assign.",
+          "The record gathers the profile, the answers and the history.",
+          "Status, assigned advisor, notes and interviews are managed from it.",
+          "The calendar gathers the team’s upcoming interviews.",
+          "Questionnaires are edited and published as versions.",
+        ],
+      },
+      posterAlt: {
+        es: "Panel de asesores de Adhera, con solicitudes nuevas, pendientes de revisión y próximas entrevistas. Datos ficticios.",
+        en: "Adhera advisor dashboard with new requests, applications to review and upcoming interviews. Fictional data.",
+      },
     },
   },
   {
@@ -310,6 +343,17 @@ export function resolveProject(source: ProjectSource, locale: Locale): Project {
     links: source.links.map((link) => ({ label: link.label[locale], href: link.href, note: link.note?.[locale] })),
     disclaimers: source.disclaimers[locale],
     seoDescription: source.seoDescription?.[locale],
+    video: source.video && {
+      src: source.video.src[locale],
+      poster: source.video.poster,
+      width: source.video.width,
+      height: source.video.height,
+      duration: source.video.duration,
+      title: source.video.title[locale],
+      description: source.video.description[locale],
+      steps: source.video.steps[locale],
+      posterAlt: source.video.posterAlt[locale],
+    },
   };
 }
 

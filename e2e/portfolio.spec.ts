@@ -32,7 +32,7 @@ test("a case study shows the problem, real screenshots, stack and honest disclai
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Adhera");
   await expect(page.getByRole("heading", { level: 2, name: "El punto de partida" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "La propuesta" })).toBeVisible();
-  await expect(page.getByText("Todos los nombres y datos que aparecen en la demo y en estas capturas son ficticios.")).toBeVisible();
+  await expect(page.getByText("Todos los nombres y datos que aparecen en el video y en estas capturas son ficticios.")).toBeVisible();
   const images = page.locator("main figure img");
   expect(await images.count()).toBeGreaterThanOrEqual(3);
   for (const image of await images.all()) await expect(image).toHaveAttribute("alt", /.{20,}/);
