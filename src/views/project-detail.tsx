@@ -66,7 +66,7 @@ export function ProjectDetailView({ slug, locale }: { slug: string; locale: Loca
             description: video.description,
             thumbnailUrl: absoluteUrl(video.poster),
             contentUrl: absoluteUrl(video.src),
-            uploadDate: "2026-12-18",
+            uploadDate: "2026-12-18T00:00:00-03:00",
             duration: `PT${video.duration}S`,
             inLanguage: htmlLang[locale],
           }}
