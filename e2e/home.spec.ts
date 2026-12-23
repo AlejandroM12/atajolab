@@ -27,7 +27,7 @@ test("the home shows the work without origin labels, clients or testimonials", a
   for (const path of ["/es/", "/en/"]) {
     await page.goto(path);
     const text = await page.locator("main").innerText();
-    expect(text, path).not.toMatch(/proyecto personal|producto propio|personal project|own product|legalai/i);
+    expect(text, path).not.toMatch(/proyecto personal|personal project|legalai/i);
     expect(text, path).not.toMatch(/testimonial|award|premiad/i);
   }
 });

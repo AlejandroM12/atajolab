@@ -4,7 +4,7 @@ import type { Localized } from "../i18n/config";
 export type PricingModel = "FREE" | "ONE_TIME" | "SUBSCRIPTION";
 
 /** Availability of a microapp. */
-export type MicroappStatus = "AVAILABLE" | "COMING_SOON" | "UNAVAILABLE";
+export type MicroappStatus = "AVAILABLE" | "UNAVAILABLE";
 
 /** Catalog categories. Labels and URL values live in `src/data/categories.ts`. */
 export type MicroappCategory = "marketing" | "finanzas" | "ventas" | "gestion";

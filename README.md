@@ -45,7 +45,7 @@ AtajoLab ofrece dos líneas de trabajo:
 ## Características del sitio
 
 - **Bilingüe de verdad**: cada página tiene URL y slug propios (`/es/soluciones/` ↔ `/en/solutions/`), con `hreflang`, canonical y Open Graph localizados.
-- **Catálogo de microapps** con filtros, estados (disponible / próximamente) y páginas de detalle generadas desde un único archivo de datos.
+- **Catálogo de microapps** con filtros, estados de disponibilidad y páginas de detalle generadas desde un único archivo de datos.
 - **Casos de proyectos** y páginas de servicios / contacto / FAQ.
 - **Tema claro, oscuro y sistema** sin flash al cargar (script inline + `localStorage`).
 - **SEO estático**: `sitemap.xml`, `robots.txt`, 404 bilingüe, exportación completa a `out/`.

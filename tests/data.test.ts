@@ -234,7 +234,7 @@ test("the sections of AtajoLab QR have the same structure in both languages and 
   }
 });
 
-test("the cost calculator is available, free, and links to its own site; the hourly rate calculator is still upcoming", () => {
+test("the cost calculator is available, free, and links to its own site", () => {
   const costs = microappSources.find((a) => a.id === "calculadora-costos-precios")!;
   assert.equal(costs.status, "AVAILABLE");
   assert.equal(costs.pricingModel, "FREE");
@@ -242,7 +242,6 @@ test("the cost calculator is available, free, and links to its own site; the hou
   assert.equal(costs.price, undefined);
   assert.notEqual(costs.checkout?.enabled, true);
   assert.ok(costs.images.length >= 3);
-  const hourly = microappSources.find((a) => a.id === "calculadora-tarifa-hora")!;
-  assert.equal(hourly.status, "COMING_SOON");
-  assert.equal(hourly.appUrl, undefined);
+  assert.ok(!microappSources.some((a) => a.id === "calculadora-tarifa-hora"), "unreleased tools stay out of the catalog");
+  assert.ok(microappSources.every((a) => a.status === "AVAILABLE"), "every listed tool is available");
 });

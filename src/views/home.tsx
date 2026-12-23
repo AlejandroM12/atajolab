@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import { htmlLang } from "@/i18n/config";
@@ -19,6 +20,8 @@ import { Experiences } from "@/components/studio/experiences";
 import { IndustriesExplorer } from "@/components/studio/industries-explorer";
 import { ReelSequence } from "@/components/studio/reel-sequence";
 import { getHomeCopy } from "@/data/home-copy";
+import { getPortfolioCopy, getPortfolioItems } from "@/data/portfolio";
+import { PortfolioRail } from "@/components/studio/portfolio-rail";
 import { getIndustries } from "@/data/industries";
 import { areaPaths, type AreaId } from "@/data/studio";
 
@@ -41,6 +44,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   const h = getHomeCopy(locale);
   const industries = getIndustries(locale);
   const works = getWorks(locale);
+  const pf = getPortfolioCopy(locale);
   const areas = getAreas(locale);
   const homeWorks = HOME_WORKS.map((id) => works.find((w) => w.id === id)!);
   const products = getMicroapps(locale).filter((app) => app.status === "AVAILABLE");
@@ -198,6 +202,46 @@ export function HomeView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      {/* 06 — Selected projects: sector proposals and demonstrations, then the own product */}
+      <section id="proyectos-seleccionados" aria-labelledby="pf-title" className="tone-paper sheet scroll-mt-16 border-t border-line py-20 sm:py-28">
+        <div className="wrap">
+          {chapter("06", pf.eyebrow)}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <Lines id="pf-title" className="t-xl max-w-[16ch]" lines={[pf.titleLead, accent(pf.titleAccent)]} />
+            <p className="max-w-sm text-lg leading-snug opacity-85" data-reveal="">
+              {pf.note}
+            </p>
+          </div>
+          <div className="mt-12">
+            <PortfolioRail items={getPortfolioItems(locale)} copy={pf} />
+          </div>
+
+          <article className="pf-own" aria-labelledby="pf-own-title">
+            <div className="pf-shot">
+              <Image src={pf.own.image.src} alt={pf.own.alt} width={pf.own.image.width} height={pf.own.image.height} sizes="(min-width: 1024px) 55vw, 94vw" loading="lazy" className="pf-img" />
+              <span className="pf-badge pf-badge--own">{pf.ownLabel}</span>
+            </div>
+            <div className="pf-body">
+              <p className="label text-muted">{pf.own.badge}</p>
+              <h3 id="pf-own-title" className="t-lg mt-3">
+                {pf.own.name}
+              </h3>
+              <p className="mt-4 leading-snug text-muted">{pf.own.description}</p>
+              <ul className="pf-tags">
+                {pf.own.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm leading-snug text-muted">{pf.own.note}</p>
+            </div>
+          </article>
+
+          <Link href={contactHref} className="link-cta mt-10 w-fit">
+            {pf.cta} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+
       <section id="products-title" aria-label={h.prodTitle} className="tone-paper border-b border-line py-10 sm:py-14">
         <div className="wrap flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-10">
           <p className="label shrink-0 text-muted">/ {h.prodTitle}</p>
@@ -225,7 +269,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       {/* 06 — Method and studio */}
       <section aria-labelledby="studio-title" className="tone-paper py-20 sm:py-28">
         <div className="wrap">
-          {chapter("06", c.nav.studio)}
+          {chapter("07", c.nav.studio)}
           <Lines id="studio-title" className="t-xl max-w-[14ch]" lines={[h.methodTitle, accent(h.methodAccent)]} />
           <ol className="mt-12 mt-grid">
             {h.methodSteps.map((step, i) => {

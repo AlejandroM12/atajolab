@@ -45,7 +45,7 @@ for (const locale of ["es", "en"] as const) {
     await expect(page.locator(`main a[href="${site}/precios"]`)).toHaveCount(1);
     await expect(page.locator(`main a[href="${site}/licencia"]`)).toHaveCount(1);
     await expect(page.locator("main figure img")).toHaveCount(3);
-    // The "other tools" list at the bottom still shows the tools that are coming soon.
+    // Everything above the "other tools" list.
     const text = (await page.locator("main").innerText()).split(c.other)[0];
     expect(text).not.toMatch(c.gone);
     expect(text).toMatch(/9\.900|9,900/);

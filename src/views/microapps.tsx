@@ -24,7 +24,6 @@ export function MicroappsView({ locale }: { locale: Locale }) {
   const c = getCopy(locale);
   const apps = getMicroapps(locale);
   const available = apps.filter((app) => app.status === "AVAILABLE").length;
-  const upcoming = apps.filter((app) => app.status === "COMING_SOON").length;
 
   return (
     <>
@@ -32,7 +31,7 @@ export function MicroappsView({ locale }: { locale: Locale }) {
         eyebrow={c.products.eyebrow}
         lines={[c.products.title]}
         dim={c.products.dim}
-        lead={`${c.products.text} ${t.catalog.counts(available, upcoming)}`}
+        lead={`${c.products.text} ${t.catalog.counts(available)}`}
         theme={areaThemes.productos}
         aside={<PreviewStage copy={getHomeCopy(locale)} only="productos" />}
         breadcrumbs={{

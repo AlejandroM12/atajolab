@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { formatPrice, pricingLabel } from "@/lib/microapp-labels";
 
 export function StatusBadge({ app, locale, className }: { app: Microapp; locale: Locale; className?: string }) {
-  const tone = app.status === "AVAILABLE" ? "success" : app.status === "COMING_SOON" ? "amber" : "muted";
+  const tone = app.status === "AVAILABLE" ? "success" : "muted";
   return (
     <Badge tone={tone} dot className={className}>
       {getDictionary(locale).labels.status[app.status]}

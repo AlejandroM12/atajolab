@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertCircle, ArrowRight, ArrowUpRight, Check, Clock, Sparkles, Users } from "lucide-react";
+import { AlertCircle, ArrowRight, ArrowUpRight, Check, Sparkles, Users } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { htmlLang, intlLocale, locales } from "@/i18n/config";
 import type { Microapp } from "@/types/microapp";
@@ -57,7 +57,7 @@ export function microappMetadata(slug: string, locale: Locale): Metadata {
     title: app.seoTitle ?? `${app.name}: ${app.headline}`,
     description: app.seoDescription ?? app.shortDescription,
     paths: microappPaths(app.id),
-    // Upcoming tools stay out of search results (in every language) until they exist.
+    // Tools that are not available stay out of search results (in every language).
     noIndex: !isIndexable(app),
     image: app.social && { url: app.social.image, alt: app.social.alt },
   });
@@ -143,22 +143,6 @@ export function MicroappDetailView({ slug, locale }: { slug: string; locale: Loc
                 )}
                 {app.hosting?.coldStart && <ColdStartNote text={t.coldStart} />}
               </div>
-            )}
-
-            {app.status === "COMING_SOON" && (
-              <p className="mt-4 flex max-w-xl items-start gap-2 text-sm leading-snug text-muted">
-                <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
-                <span>
-                  {m.comingSoonBefore}{" "}
-                  <a
-                    href={`mailto:${site.email}?subject=${encodeURIComponent(t.labels.interestSubject(app.name))}`}
-                    className="font-semibold text-brand-700 hover:underline"
-                  >
-                    {m.comingSoonLink}
-                  </a>
-                  {m.comingSoonAfter}
-                </span>
-              </p>
             )}
           </div>
 

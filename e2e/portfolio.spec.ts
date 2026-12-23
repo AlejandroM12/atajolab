@@ -55,3 +55,33 @@ test("the studio page presents the studio, keeps the profiles discreet and does 
   expect(text).toMatch(/estudio independiente que combina diseño, tecnología y creatividad/);
   expect(text).not.toMatch(/nuestro equipo de|más de \d+ clientes|premiad|\bCV\b|legalai/i);
 });
+
+test("the home shows the selected projects rail with four sector proposals and Alquilo Formosa apart", async ({ page, isMobile }) => {
+  await page.goto("/es/");
+  const section = page.locator("#proyectos-seleccionados");
+  await expect(section.getByRole("heading", { level: 2, name: /Ideas convertidas en\s*soluciones digitales/ })).toBeAttached();
+  const cards = section.locator("ul.pf-rail > li");
+  await expect(cards).toHaveCount(4);
+  for (const sector of ["Automotor", "Deportivo", "Inmobiliario", "Salud"]) await expect(section.getByText(sector, { exact: false }).first()).toBeAttached();
+  for (const image of await section.locator("ul.pf-rail img").all()) await expect(image).toHaveAttribute("alt", /.{40,}/);
+  await expect(section.locator("ul.pf-rail a")).toHaveCount(0);
+  await expect(section.getByRole("heading", { level: 3, name: "Alquilo Formosa" })).toBeAttached();
+  await expect(page.locator("main")).not.toContainText(/Próximamente/);
+
+  await section.scrollIntoViewIfNeeded();
+  const rail = section.locator("ul.pf-rail");
+  const before = await rail.evaluate((el) => el.scrollLeft);
+  // The arrow buttons are a desktop aid; on a phone the rail is swiped.
+  if (isMobile) await rail.evaluate((el) => el.scrollBy({ left: 300 }));
+  else await section.getByRole("button", { name: "Proyectos siguientes" }).click();
+  await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBeGreaterThan(before);
+});
+
+test("the rail does not overflow the page on a phone", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  await page.goto("/en/");
+  await expect(page.locator("#proyectos-seleccionados ul.pf-rail > li")).toHaveCount(4);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await context.close();
+});

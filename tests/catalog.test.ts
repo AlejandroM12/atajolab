@@ -29,28 +29,28 @@ test("no filters returns the whole catalog in both languages", () => {
 
 test("Spanish search matches names without accents or case", () => {
   const result = filterMicroapps(es, { ...EMPTY_FILTERS, query: "CALCULADORA" });
-  assert.deepEqual(names(result), ["Calculadora de costos y precios", "Calculadora de tarifa por hora"]);
+  assert.deepEqual(names(result), ["Calculadora de costos y precios"]);
 });
 
 test("English search matches English names", () => {
   const result = filterMicroapps(en, { ...EMPTY_FILTERS, query: "calculator" });
-  assert.deepEqual(names(result), ["Cost and Pricing Calculator", "Hourly Rate Calculator"]);
+  assert.deepEqual(names(result), ["Cost and Pricing Calculator"]);
   assert.equal(filterMicroapps(en, { ...EMPTY_FILTERS, query: "calculadora" }).length, 0);
 });
 
 test("search with several words requires all of them", () => {
-  assert.deepEqual(names(filterMicroapps(es, { ...EMPTY_FILTERS, query: "calculadora hora" })), [
-    "Calculadora de tarifa por hora",
+  assert.deepEqual(names(filterMicroapps(es, { ...EMPTY_FILTERS, query: "calculadora costos" })), [
+    "Calculadora de costos y precios",
   ]);
-  assert.deepEqual(names(filterMicroapps(en, { ...EMPTY_FILTERS, query: "hourly calculator" })), [
-    "Hourly Rate Calculator",
+  assert.deepEqual(names(filterMicroapps(en, { ...EMPTY_FILTERS, query: "pricing calculator" })), [
+    "Cost and Pricing Calculator",
   ]);
 });
 
 test("search and topic combine", () => {
-  assert.equal(filterMicroapps(es, { ...EMPTY_FILTERS, category: "finanzas" }).length, 2);
-  assert.deepEqual(names(filterMicroapps(es, { query: "hora", category: "finanzas" })), ["Calculadora de tarifa por hora"]);
-  assert.deepEqual(names(filterMicroapps(en, { query: "hourly", category: "finanzas" })), ["Hourly Rate Calculator"]);
+  assert.equal(filterMicroapps(es, { ...EMPTY_FILTERS, category: "finanzas" }).length, 1);
+  assert.deepEqual(names(filterMicroapps(es, { query: "costos", category: "finanzas" })), ["Calculadora de costos y precios"]);
+  assert.deepEqual(names(filterMicroapps(en, { query: "pricing", category: "finanzas" })), ["Cost and Pricing Calculator"]);
   assert.equal(filterMicroapps(es, { query: "calculadora", category: "marketing" }).length, 0);
   assert.equal(hasActiveFilters({ query: "", category: "marketing" }), true);
 });
@@ -58,8 +58,8 @@ test("search and topic combine", () => {
 test("available tools come first", () => {
   const sorted = sortMicroapps(es);
   assert.equal(sorted[0].status, "AVAILABLE");
-  const firstSoon = sorted.findIndex((a) => a.status !== "AVAILABLE");
-  assert.ok(sorted.slice(firstSoon).every((a) => a.status !== "AVAILABLE"));
+  const firstOther = sorted.findIndex((a) => a.status !== "AVAILABLE");
+  if (firstOther >= 0) assert.ok(sorted.slice(firstOther).every((a) => a.status !== "AVAILABLE"));
 });
 
 test("Spanish filters round-trip through localized URL params", () => {
@@ -103,5 +103,5 @@ test("unknown or other-language URL values are ignored and long queries are cut"
 test("links to the removed payment and availability filters open the whole catalog", () => {
   const parsed = parseFilters(new URLSearchParams("?modelo=suscripcion&estado=proximamente"), catalogParams.es);
   assert.deepEqual(parsed, EMPTY_FILTERS);
-  assert.equal(translateSearch("?pricing=free&status=coming-soon", catalogParams.en, catalogParams.es), "");
+  assert.equal(translateSearch("?pricing=free&status=unavailable", catalogParams.en, catalogParams.es), "");
 });

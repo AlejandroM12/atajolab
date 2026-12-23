@@ -238,7 +238,7 @@ export const en: Dictionary = {
   },
   labels: {
     pricing: { FREE: "Free", ONE_TIME: "One-time purchase", SUBSCRIPTION: "Subscription" },
-    status: { AVAILABLE: "Available", COMING_SOON: "Coming soon", UNAVAILABLE: "Unavailable" },
+    status: { AVAILABLE: "Available", UNAVAILABLE: "Unavailable" },
     planned: "planned",
     perMonth: "/ month",
     perYear: "/ year",
@@ -247,13 +247,11 @@ export const en: Dictionary = {
       "open-app": "Get started",
       checkout: "Buy",
       contact: "Ask about availability",
-      "coming-soon": "Coming soon",
       unavailable: "Unavailable",
     },
     viewDetails: "Learn more",
     audience: "Made for",
     inquirySubject: (name: string) => `Question about ${name}`,
-    interestSubject: (name: string) => `Interested in ${name}`,
   },
   catalog: {
     metaTitle: "Ready-to-use solutions",
@@ -263,8 +261,8 @@ export const en: Dictionary = {
     title: "Ready-to-use solutions",
     intro:
       "Simple tools for one task in your business, with nothing to install. Pick the one that looks like your problem.",
-    counts: (available: number, upcoming: number) =>
-      `${available === 1 ? "Right now 1 tool is available" : `Right now ${available} tools are available`}${upcoming > 0 ? ` and ${upcoming} are on the way` : ""}.`,
+    counts: (available: number) =>
+      `${available === 1 ? "Right now 1 tool is available" : `Right now ${available} tools are available`}.`,
     sectionLabel: "List of tools",
     searchLabel: "Search tools",
     searchPlaceholder: "For example: reviews, prices, appointments…",
@@ -310,9 +308,6 @@ export const en: Dictionary = {
     priceTbd: "Not defined yet",
     opensAt: "Opens at",
     priceNote: "Pricing and terms are shown inside the tool.",
-    comingSoonBefore: "It can't be used yet: we're preparing it. If you're interested,",
-    comingSoonLink: "email us",
-    comingSoonAfter: ". It helps us decide which tools to build first.",
     viewDemo: "View demo",
     caseStudy: "Case study",
     howWeBuilt: (name: string) => `How we built ${name}`,

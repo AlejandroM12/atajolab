@@ -8,7 +8,6 @@ import type { Microapp } from "../types/microapp";
  * - Paid + AVAILABLE with its own app (which handles its own sale) → "open-app".
  * - Paid + AVAILABLE with a real checkout and a confirmed price → "checkout".
  * - AVAILABLE without app or checkout → "contact".
- * - COMING_SOON → "coming-soon" (not a link).
  * - UNAVAILABLE → "unavailable" (not a link).
  */
 export type MicroappCta =
@@ -16,13 +15,11 @@ export type MicroappCta =
   | { kind: "open-app"; href: string }
   | { kind: "checkout"; href: string }
   | { kind: "contact" }
-  | { kind: "coming-soon" }
   | { kind: "unavailable" };
 
 export type MicroappCtaKind = MicroappCta["kind"];
 
 export function getMicroappCta(app: Microapp): MicroappCta {
-  if (app.status === "COMING_SOON") return { kind: "coming-soon" };
   if (app.status === "UNAVAILABLE") return { kind: "unavailable" };
 
   if (app.pricingModel === "FREE") {

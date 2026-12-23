@@ -31,14 +31,6 @@ test("free and available with app → use-free", () => {
   assert.ok(isActionableCta(cta));
 });
 
-test("coming soon never links, whatever the model or url", () => {
-  for (const pricingModel of ["FREE", "ONE_TIME", "SUBSCRIPTION"] as const) {
-    const cta = getMicroappCta(app({ status: "COMING_SOON", pricingModel, appUrl: "https://x" }));
-    assert.equal(cta.kind, "coming-soon");
-    assert.equal(isActionableCta(cta), false);
-  }
-});
-
 test("unavailable never links", () => {
   const cta = getMicroappCta(app({ status: "UNAVAILABLE", appUrl: "https://x" }));
   assert.equal(cta.kind, "unavailable");
@@ -70,7 +62,5 @@ test("checkout needs enabled flag, url and a confirmed price", () => {
 
 test("every CTA kind has a label in both languages", () => {
   assert.equal(getDictionary("es").labels.cta["use-free"], "Usar gratis");
-  assert.equal(getDictionary("es").labels.cta["coming-soon"], "Próximamente");
   assert.equal(getDictionary("en").labels.cta["open-app"], "Get started");
-  assert.equal(getDictionary("en").labels.cta["coming-soon"], "Coming soon");
 });

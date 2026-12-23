@@ -52,8 +52,8 @@ export const faqSources: FaqSource[] = [
     group: "microapps",
     question: { es: "¿Cómo empiezo a usar una herramienta?", en: "How do I start using a tool?" },
     answer: {
-      es: "Entrá a la ficha de la herramienta que te interesa. Si ya está disponible, el botón de la ficha la abre en su propia dirección web. Las que todavía estamos preparando figuran como “Próximamente” y no se pueden usar todavía.",
-      en: "Open the page of the tool you're interested in. If it's available, the button on that page opens it at its own web address. The ones we're still preparing are marked “Coming soon” and can't be used yet.",
+      es: "Entrá a la ficha de la herramienta que te interesa. Si ya está disponible, el botón de la ficha la abre en su propia dirección web.",
+      en: "Open the page of the tool you're interested in. If it's available, the button on that page opens it at its own web address.",
     },
   },
   {

@@ -31,8 +31,7 @@ export const MAX_QUERY_LENGTH = 80;
 
 const STATUS_ORDER: Record<MicroappStatus, number> = {
   AVAILABLE: 0,
-  COMING_SOON: 1,
-  UNAVAILABLE: 2,
+  UNAVAILABLE: 1,
 };
 
 /** Lowercase and without accents, so "calculadora" matches "Calculadora" and "gestion" matches "gestión". */

@@ -11,11 +11,11 @@ async function chooseTopic(page: Page, name: string | RegExp) {
 
 test("Spanish search and topics update the list and the URL", async ({ page, consoleErrors }) => {
   await page.goto("/es/microapps/");
-  await expect(page.locator(cards)).toHaveCount(5);
+  await expect(page.locator(cards)).toHaveCount(4);
 
   await page.getByLabel("Buscar herramientas").fill("calculadora");
   await expect(page).toHaveURL(/\?q=calculadora$/);
-  await expect(page.locator(cards)).toHaveCount(2);
+  await expect(page.locator(cards)).toHaveCount(1);
 
   await page.getByLabel("Buscar herramientas").fill("");
   await chooseTopic(page, "Gestión de turnos y reservas online");
@@ -25,7 +25,7 @@ test("Spanish search and topics update the list and the URL", async ({ page, con
 
   await chooseTopic(page, "Todas");
   await expect(page).toHaveURL(/\/es\/microapps\/$/);
-  await expect(page.locator(cards)).toHaveCount(5);
+  await expect(page.locator(cards)).toHaveCount(4);
   expect(consoleErrors).toEqual([]);
 });
 
@@ -33,12 +33,12 @@ test("English search and topic combine, and the empty state leads back to every 
   await page.goto("/en/microapps/");
   await chooseTopic(page, "Costs & pricing");
   await expect(page).toHaveURL(/\?category=finance$/);
-  await expect(page.locator(cards)).toHaveCount(2);
-
-  await page.getByLabel("Search tools").fill("hourly");
-  await expect(page).toHaveURL(/\?q=hourly&category=finance$/);
   await expect(page.locator(cards)).toHaveCount(1);
-  await expect(page.locator(cards).first()).toContainText("Hourly Rate Calculator");
+
+  await page.getByLabel("Search tools").fill("pricing");
+  await expect(page).toHaveURL(/\?q=pricing&category=finance$/);
+  await expect(page.locator(cards)).toHaveCount(1);
+  await expect(page.locator(cards).first()).toContainText("Cost and Pricing Calculator");
 
   await page.getByLabel("Search tools").fill("reviews");
   await expect(page.locator(cards)).toHaveCount(0);
@@ -46,7 +46,7 @@ test("English search and topic combine, and the empty state leads back to every 
   await page.getByRole("button", { name: "See all tools" }).click();
   await expect(page).toHaveURL(/\/en\/microapps\/$/);
   await expect(page.getByLabel("Search tools")).toHaveValue("");
-  await expect(page.locator(cards)).toHaveCount(5);
+  await expect(page.locator(cards)).toHaveCount(4);
 });
 
 test("filters in the URL are applied on load", async ({ page }) => {

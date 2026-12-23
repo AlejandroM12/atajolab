@@ -8,14 +8,9 @@ import type { Microapp, MicroappImage, MicroappImageSource, MicroappSource } fro
  *
  * Rules (checked by tests):
  * - Never set `price` until it is confirmed and public.
- * - Tools that do not exist yet use status COMING_SOON and no `appUrl`.
+ * - Only tools that already exist are listed: unreleased ideas stay out of the catalog.
  * - `checkout.enabled` stays false until a real checkout exists.
  */
-const comingSoonNote = {
-  es: "Todavía no está disponible. Lo que describimos es lo que tenemos previsto y puede cambiar antes del lanzamiento.",
-  en: "It isn't available yet. What we describe here is what we have planned, and it may change before launch.",
-};
-
 export const microappSources: MicroappSource[] = [
   {
     id: "atajolab-qr",
@@ -740,54 +735,6 @@ export const microappSources: MicroappSource[] = [
     seoDescription: {
       es: "Calculá el precio de venta de tu producto o servicio con tus costos, comisiones y la ganancia que querés. Margen, recargo y canales de venta. Gratis y sin registro.",
       en: "Work out the selling price of your product or service from your costs, commissions and the profit you want. Margin, markup and sales channels. Free, no sign-up.",
-    },
-  },
-  {
-    id: "calculadora-tarifa-hora",
-    slug: { es: "calculadora-tarifa-hora", en: "hourly-rate-calculator" },
-    icon: "clock",
-    name: { es: "Calculadora de tarifa por hora", en: "Hourly Rate Calculator" },
-    headline: { es: "Definí cuánto cobrar por tu hora de trabajo", en: "Work out what to charge for your time" },
-    shortDescription: {
-      es: "Para profesionales independientes: calculá una tarifa por hora a partir de tus gastos, tus horas disponibles y lo que querés ganar.",
-      en: "For freelancers: work out an hourly rate from your expenses, your available hours and what you want to earn.",
-    },
-    fullDescription: {
-      es: [
-        "Estamos preparando una calculadora para profesionales independientes que necesitan definir una tarifa por hora a partir de sus gastos, sus horas disponibles y el ingreso que buscan.",
-        comingSoonNote.es,
-      ],
-      en: [
-        "We're preparing a calculator for freelancers who need to set an hourly rate based on their expenses, available hours and target income.",
-        comingSoonNote.en,
-      ],
-    },
-    category: "finanzas",
-    pricingModel: "FREE",
-    status: "COMING_SOON",
-    featured: false,
-    images: [],
-    features: {
-      es: [
-        "Carga de gastos mensuales.",
-        "Horas de trabajo disponibles.",
-        "Tarifa por hora calculada a partir del ingreso buscado.",
-      ],
-      en: ["Monthly expenses.", "Available working hours.", "Hourly rate based on your target income."],
-    },
-    benefits: {
-      es: [
-        "Tener un punto de partida concreto para presupuestar.",
-        "Entender qué necesitás cobrar para cubrir tus gastos.",
-      ],
-      en: [
-        "A concrete starting point for your quotes.",
-        "Understand what you need to charge to cover your costs.",
-      ],
-    },
-    audience: {
-      es: ["Profesionales independientes y freelancers.", "Personas que cobran por hora o por proyecto."],
-      en: ["Freelancers and independent professionals.", "People who charge by the hour or by project."],
     },
   },
   {

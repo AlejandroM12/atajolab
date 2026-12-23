@@ -244,7 +244,7 @@ export const es = {
   },
   labels: {
     pricing: { FREE: "Gratis", ONE_TIME: "Pago único", SUBSCRIPTION: "Suscripción" },
-    status: { AVAILABLE: "Disponible", COMING_SOON: "Próximamente", UNAVAILABLE: "No disponible" },
+    status: { AVAILABLE: "Disponible", UNAVAILABLE: "No disponible" },
     planned: "previsto",
     perMonth: "/ mes",
     perYear: "/ año",
@@ -253,13 +253,11 @@ export const es = {
       "open-app": "Empezar ahora",
       checkout: "Comprar",
       contact: "Consultar disponibilidad",
-      "coming-soon": "Próximamente",
       unavailable: "No disponible",
     },
     viewDetails: "Conocer más",
     audience: "Pensada para",
     inquirySubject: (name: string) => `Consulta sobre ${name}`,
-    interestSubject: (name: string) => `Interés en ${name}`,
   },
   catalog: {
     metaTitle: "Soluciones listas para usar",
@@ -269,8 +267,8 @@ export const es = {
     title: "Soluciones listas para usar",
     intro:
       "Herramientas simples para resolver una tarea de tu negocio, sin instalar nada. Elegí la que se parezca a tu problema.",
-    counts: (available: number, upcoming: number) =>
-      `${available === 1 ? "Hoy hay 1 disponible" : `Hoy hay ${available} disponibles`}${upcoming > 0 ? ` y ${upcoming} en preparación` : ""}.`,
+    counts: (available: number) =>
+      `${available === 1 ? "Hoy hay 1 disponible" : `Hoy hay ${available} disponibles`}.`,
     sectionLabel: "Lista de herramientas",
     searchLabel: "Buscar herramientas",
     searchPlaceholder: "Por ejemplo: reseñas, precios, turnos…",
@@ -316,9 +314,6 @@ export const es = {
     priceTbd: "Todavía sin definir",
     opensAt: "Se abre en",
     priceNote: "El precio y las condiciones se muestran dentro de la herramienta.",
-    comingSoonBefore: "Todavía no se puede usar: la estamos preparando. Si te interesa,",
-    comingSoonLink: "escribinos",
-    comingSoonAfter: ". Nos ayuda a decidir qué herramientas hacer primero.",
     viewDemo: "Ver demo",
     caseStudy: "Caso de estudio",
     howWeBuilt: (name: string) => `Cómo construimos ${name}`,

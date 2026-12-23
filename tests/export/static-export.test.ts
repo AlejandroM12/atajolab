@@ -47,7 +47,7 @@ test("Open Graph locale matches the page language", () => {
   assert.match(read("/en/"), /property="og:locale" content="en_US"/);
 });
 
-test("upcoming microapps are noindex in both languages; available ones are indexable", () => {
+test("unavailable microapps are noindex in both languages; available ones are indexable", () => {
   for (const app of microappSources) {
     const paths = microappPaths(app.id);
     for (const locale of locales) {
@@ -57,7 +57,7 @@ test("upcoming microapps are noindex in both languages; available ones are index
   }
 });
 
-test("sitemap lists both languages with alternates, includes the available tools and skips upcoming ones", () => {
+test("sitemap lists both languages with alternates, includes the available tools and no unreleased ones", () => {
   const sitemap = readFileSync(join(outDir, "sitemap.xml"), "utf8");
   assert.ok(sitemap.includes("<loc>https://atajolab.com.ar/es/</loc>"));
   assert.ok(sitemap.includes("<loc>https://atajolab.com.ar/en/solutions/</loc>"));
@@ -66,7 +66,7 @@ test("sitemap lists both languages with alternates, includes the available tools
   assert.ok(sitemap.includes("<loc>https://atajolab.com.ar/en/microapps/agendia/</loc>"), "Agendia missing from sitemap");
   assert.ok(sitemap.includes("<loc>https://atajolab.com.ar/es/microapps/calculadora-costos-precios/</loc>"), "cost calculator missing from sitemap");
   assert.ok(sitemap.includes("<loc>https://atajolab.com.ar/en/microapps/cost-pricing-calculator/</loc>"), "cost calculator missing from sitemap");
-  assert.ok(!sitemap.includes("calculadora-tarifa-hora"), "upcoming tool in sitemap");
+  assert.ok(!sitemap.includes("calculadora-tarifa-hora"), "unreleased tool in sitemap");
 });
 
 test("the store is linked from the home and the catalog in both languages", () => {
@@ -85,7 +85,7 @@ test("the store is linked from the home and the catalog in both languages", () =
 test("Agendia is launched: official links, structured data and no coming-soon wording", () => {
   const official = 'href="https://agendia.atajolab.com.ar';
   for (const locale of locales) {
-    // Everything above the list of other tools, which still shows tools that are coming soon.
+    // Everything above the list of other tools.
     const full = read(microappPaths("agendia")[locale]);
     const page = full.slice(0, full.indexOf('id="otras"'));
     assert.ok(page.includes(`${official}"`) || page.includes(`${official}/"`), `official link ${locale}`);

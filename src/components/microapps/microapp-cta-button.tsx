@@ -8,8 +8,7 @@ import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 /**
- * Renders the CTA decided by `getMicroappCta`. Status-only CTAs (coming soon,
- * unavailable) render as a non-interactive label, never as a fake button.
+ * Renders the CTA decided by `getMicroappCta`. Status-only CTAs (unavailable) render as a non-interactive label, never as a fake button.
  */
 export function MicroappCtaButton({
   app,
@@ -48,7 +47,6 @@ export function MicroappCtaButton({
           {label}
         </ButtonLink>
       );
-    case "coming-soon":
     case "unavailable":
       return (
         <span
