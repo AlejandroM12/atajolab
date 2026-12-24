@@ -2846,27 +2846,39 @@
 
 /* ---------- Selected projects: horizontal rail of sector cards ---------- */
 .pf-rail-wrap {
-  --pf-bleed: var(--gutter);
+  --pf-gap: 1.25rem;
   position: relative;
 }
-.pf-rail {
-  display: flex;
-  gap: 1.25rem;
-  margin-inline: calc(var(--pf-bleed) * -1);
-  padding: 0.25rem var(--pf-bleed) 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--pf-bleed);
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+.pf-viewport {
+  container-type: inline-size;
+  overflow: hidden;
+  /* room for the card lift on hover without clipping it */
+  margin-block: -0.5rem;
+  padding-block: 0.5rem;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
 }
-.pf-rail::-webkit-scrollbar {
-  display: none;
+.pf-viewport[data-dragging] {
+  cursor: grabbing;
+}
+.pf-viewport:focus-visible {
+  outline: 2px solid var(--color-volt);
+  outline-offset: 4px;
+}
+.pf-rail {
+  --pf-w: calc(100cqw * 0.84);
+  display: flex;
+  gap: var(--pf-gap);
+  transform: translate3d(calc(var(--pf-pos, 0) * -1 * (var(--pf-w) + var(--pf-gap)) + var(--pf-drag, 0px)), 0, 0);
+  will-change: transform;
+}
+.pf-rail[data-smooth] {
+  transition: transform 0.7s cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 .pf-card {
-  flex: 0 0 min(84vw, 35rem);
-  scroll-snap-align: start;
+  flex: 0 0 var(--pf-w);
   display: flex;
   flex-direction: column;
   background: var(--color-card);
@@ -2878,6 +2890,9 @@
 .pf-card:hover {
   border-color: var(--color-ink);
   transform: translateY(-4px);
+}
+.pf-viewport[data-dragging] .pf-card {
+  transform: none;
 }
 .pf-shot {
   position: relative;
@@ -2931,30 +2946,58 @@
   border: 1px solid var(--color-line-strong);
   border-radius: 999px;
 }
-.pf-nav {
-  display: none;
-  gap: 0.6rem;
-  margin-top: 1.5rem;
+.pf-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 1.25rem;
 }
-.pf-arrow {
+.pf-dots {
+  display: flex;
+  align-items: center;
+}
+.pf-dot {
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border: 1px solid var(--color-ink);
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 0.2rem;
+  cursor: pointer;
+}
+.pf-dot span {
+  display: block;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 999px;
+  background: var(--color-line-strong);
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    opacity 0.2s ease;
+    width 0.4s var(--ease-out-expo),
+    background-color 0.3s ease;
 }
-.pf-arrow:hover:not(:disabled) {
+.pf-dot:hover span {
   background: var(--color-ink);
-  color: var(--color-paper);
 }
-.pf-arrow:disabled {
-  opacity: 0.3;
-  cursor: default;
+.pf-dot[aria-current="true"] span {
+  width: 1.75rem;
+  background: var(--color-volt);
+}
+.pf-pause {
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  color: var(--color-muted, currentColor);
+  opacity: 0.7;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+}
+.pf-pause:hover,
+.pf-pause:focus-visible {
+  opacity: 1;
+  background: var(--color-line);
 }
 .pf-own {
   display: grid;
@@ -2965,15 +3008,17 @@
 .pf-own .pf-shot {
   border-bottom: 1px solid var(--color-line);
 }
-@media (min-width: 640px) {
-  .pf-nav {
-    display: flex;
+@media (min-width: 700px) {
+  .pf-rail {
+    --pf-w: calc((100cqw - var(--pf-gap)) / 2);
+  }
+}
+@media (min-width: 1100px) {
+  .pf-rail {
+    --pf-w: calc((100cqw - 2 * var(--pf-gap)) / 3);
   }
 }
 @media (min-width: 1024px) {
-  .pf-rail-wrap {
-    --pf-bleed: max(var(--gutter), calc((100vw - 1600px) / 2 + var(--gutter)));
-  }
   .pf-own {
     grid-template-columns: 1.15fr 0.85fr;
   }
@@ -2988,6 +3033,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .pf-rail[data-smooth],
+  .pf-dot span,
   .pf-card,
   .pf-img {
     transition: none;

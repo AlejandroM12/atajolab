@@ -56,36 +56,62 @@ test("the studio page presents the studio, keeps the profiles discreet and does 
   expect(text).not.toMatch(/nuestro equipo de|más de \d+ clientes|premiad|\bCV\b|legalai/i);
 });
 
-test("the home shows the selected projects rail with four sector proposals and Alquilo Formosa apart", async ({ page, isMobile }) => {
+test("the home shows the selected projects rail with four sector proposals and Alquilo Formosa apart", async ({ page }) => {
   await page.goto("/es/");
   const section = page.locator("#proyectos-seleccionados");
   await expect(section.getByRole("heading", { level: 2, name: /Ideas convertidas en\s*soluciones digitales/ })).toBeAttached();
-  const cards = section.locator("ul.pf-rail > li");
+  const cards = section.locator("ul.pf-rail > li:not([data-copy])");
   await expect(cards).toHaveCount(4);
   for (const sector of ["Automotor", "Deportivo", "Inmobiliario", "Salud"]) await expect(section.getByText(sector, { exact: false }).first()).toBeAttached();
-  for (const image of await section.locator("ul.pf-rail img").all()) await expect(image).toHaveAttribute("alt", /.{40,}/);
+  for (const image of await section.locator("ul.pf-rail > li:not([data-copy]) img").all()) await expect(image).toHaveAttribute("alt", /.{40,}/);
   await expect(section.locator("ul.pf-rail a")).toHaveCount(0);
+  await expect(section.getByRole("button", { name: /Proyectos (anteriores|siguientes)/ })).toHaveCount(0);
   await expect(section.getByRole("heading", { level: 3, name: "Alquilo Formosa" })).toBeAttached();
   const explore = section.getByRole("link", { name: /Explorar plataforma/ });
   await expect(explore).toHaveAttribute("href", "https://alquileres.atajolab.com.ar");
   await expect(explore).toHaveAttribute("target", "_blank");
-  await expect(section.getByText("Propuesta digital")).toHaveCount(4);
+  await expect(section.locator("ul.pf-rail > li:not([data-copy])").getByText("Propuesta digital")).toHaveCount(4);
   await expect(page.locator("main")).not.toContainText(/Próximamente/);
 
+  const dots = section.getByRole("button", { name: /Ir al proyecto/ });
+  await expect(dots).toHaveCount(4);
+  await expect(dots.first()).toHaveAttribute("aria-current", "true");
+});
+
+test("the carousel moves with the dots, loops and can be paused", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/es/");
+  const section = page.locator("#proyectos-seleccionados");
+  const dots = section.getByRole("button", { name: /Ir al proyecto/ });
   await section.scrollIntoViewIfNeeded();
-  const rail = section.locator("ul.pf-rail");
-  const before = await rail.evaluate((el) => el.scrollLeft);
-  // The arrow buttons are a desktop aid; on a phone the rail is swiped.
-  if (isMobile) await rail.evaluate((el) => el.scrollBy({ left: 300 }));
-  else await section.getByRole("button", { name: "Proyectos siguientes" }).click();
-  await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBeGreaterThan(before);
+  await dots.nth(2).click();
+  await expect(dots.nth(2)).toHaveAttribute("aria-current", "true");
+  // The pointer resting on the carousel pauses it, so move away before waiting for autoplay.
+  await page.mouse.move(2, 2);
+  // Autoplay advances on its own, wraps past the last card and stops once paused.
+  await expect(dots.nth(3)).toHaveAttribute("aria-current", "true", { timeout: 8000 });
+  await expect(dots.nth(0)).toHaveAttribute("aria-current", "true", { timeout: 8000 });
+  await section.getByRole("button", { name: "Pausar desplazamiento automático" }).click();
+  await expect(section.getByRole("button", { name: "Reanudar desplazamiento automático" })).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(5800);
+  await expect(dots.nth(0)).toHaveAttribute("aria-current", "true");
+});
+
+test("with reduced motion the carousel does not advance by itself", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/es/");
+  const section = page.locator("#proyectos-seleccionados");
+  await section.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(5800);
+  await expect(section.getByRole("button", { name: /Ir al proyecto/ }).first()).toHaveAttribute("aria-current", "true");
+  await expect(section.getByRole("button", { name: /desplazamiento automático/ })).toHaveCount(0);
 });
 
 test("the rail does not overflow the page on a phone", async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await context.newPage();
   await page.goto("/en/");
-  await expect(page.locator("#proyectos-seleccionados ul.pf-rail > li")).toHaveCount(4);
+  await expect(page.locator("#proyectos-seleccionados ul.pf-rail > li:not([data-copy])")).toHaveCount(4);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   await context.close();
 });

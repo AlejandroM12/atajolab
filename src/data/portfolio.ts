@@ -112,8 +112,9 @@ export interface PortfolioCopy {
   titleAccent: string;
   note: string;
   proposalBadge: string;
-  prev: string;
-  next: string;
+  dot: string;
+  pause: string;
+  play: string;
   railLabel: string;
   cta: string;
   ownLabel: string;
@@ -136,8 +137,9 @@ const copy: Record<Locale, PortfolioCopy> = {
     titleAccent: "soluciones digitales.",
     note: "Propuestas que armamos para distintos sectores. Son demostraciones de nuestro trabajo, con datos de muestra.",
     proposalBadge: "Propuesta digital",
-    prev: "Proyectos anteriores",
-    next: "Proyectos siguientes",
+    dot: "Ir al proyecto {n} de {total}",
+    pause: "Pausar desplazamiento automático",
+    play: "Reanudar desplazamiento automático",
     railLabel: "Propuestas y demostraciones por sector",
     cta: "Quiero algo así",
     ownLabel: "Producto propio",
@@ -159,8 +161,9 @@ const copy: Record<Locale, PortfolioCopy> = {
     titleAccent: "digital solutions.",
     note: "Proposals we built for different sectors. They are demonstrations of our work, with sample data.",
     proposalBadge: "Digital proposal",
-    prev: "Previous projects",
-    next: "Next projects",
+    dot: "Go to project {n} of {total}",
+    pause: "Pause autoplay",
+    play: "Resume autoplay",
     railLabel: "Proposals and demonstrations by sector",
     cta: "I want something like this",
     ownLabel: "Own product",
