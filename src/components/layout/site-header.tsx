@@ -3,8 +3,7 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getCopy } from "@/data/copy";
 import { allRoutes, pagePath, pagePaths } from "@/i18n/routes";
-import { site, socialLinks } from "@/data/site";
-import { shop } from "@/data/site";
+import { audit, shop, site, socialLinks } from "@/data/site";
 import { Logo } from "./logo";
 import { LanguageSwitcher } from "./language-switcher";
 import { MenuOverlay, type MenuItem } from "./menu-overlay";
@@ -41,6 +40,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     number: String(index + 1).padStart(2, "0"),
   }));
   const secondary = [
+    { label: c.nav.audit, href: audit.url },
     { label: c.nav.shop, href: shop.url },
     { label: c.nav.faq, href: pagePath("faq", locale) },
   ];

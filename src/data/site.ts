@@ -12,6 +12,11 @@ export const site = {
  * AtajoLab Shop: the online store of physical QR and NFC products. It runs on its own site.
  * The image is the store's official render (`public/hero.webp` in the store repository).
  */
+/** Free public website audit (separate app on its own subdomain). */
+export const audit = {
+  url: "https://audit.atajolab.com.ar/",
+} as const;
+
 export const shop = {
   name: "AtajoLab Shop",
   url: "https://tienda.atajolab.com.ar/",

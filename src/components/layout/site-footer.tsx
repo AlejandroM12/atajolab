@@ -3,7 +3,7 @@ import type { Locale } from "@/i18n/config";
 import { getCopy } from "@/data/copy";
 import { getMicroapps } from "@/data/microapps";
 import { microappPath, pagePath } from "@/i18n/routes";
-import { shop, site, socialLinks } from "@/data/site";
+import { audit, shop, site, socialLinks } from "@/data/site";
 import { isExternalUrl } from "@/lib/utils";
 import { primaryNav } from "./site-header";
 
@@ -48,6 +48,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a href={audit.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {c.nav.audit}
+                  <span className="sr-only">{c.a11y.newTab}</span>
+                </a>
+              </li>
               <li>
                 <a href={shop.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   {shop.name}

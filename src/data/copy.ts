@@ -17,6 +17,7 @@ const es = {
     menu: "Menú",
     close: "Cerrar",
     shop: "Tienda",
+    audit: "Auditá tu web gratis",
     more: "Más",
     descriptions: {
       industries: "Soluciones por sector.",
@@ -170,6 +171,7 @@ const en: Copy = {
     menu: "Menu",
     close: "Close",
     shop: "Shop",
+    audit: "Audit your site free",
     more: "More",
     descriptions: {
       industries: "Solutions by sector.",
