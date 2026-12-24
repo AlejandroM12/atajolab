@@ -21,6 +21,7 @@ import { IndustriesExplorer } from "@/components/studio/industries-explorer";
 import { ReelSequence } from "@/components/studio/reel-sequence";
 import { getHomeCopy } from "@/data/home-copy";
 import { getPortfolioCopy, getPortfolioItems } from "@/data/portfolio";
+import { ButtonLink } from "@/components/ui/button";
 import { PortfolioRail } from "@/components/studio/portfolio-rail";
 import { getIndustries } from "@/data/industries";
 import { areaPaths, type AreaId } from "@/data/studio";
@@ -232,7 +233,9 @@ export function HomeView({ locale }: { locale: Locale }) {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm leading-snug text-muted">{pf.own.note}</p>
+              <ButtonLink href={pf.own.href} locale={locale} className="mt-6 w-fit">
+                {pf.own.cta}
+              </ButtonLink>
             </div>
           </article>
 

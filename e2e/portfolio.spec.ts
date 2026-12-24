@@ -66,6 +66,10 @@ test("the home shows the selected projects rail with four sector proposals and A
   for (const image of await section.locator("ul.pf-rail img").all()) await expect(image).toHaveAttribute("alt", /.{40,}/);
   await expect(section.locator("ul.pf-rail a")).toHaveCount(0);
   await expect(section.getByRole("heading", { level: 3, name: "Alquilo Formosa" })).toBeAttached();
+  const explore = section.getByRole("link", { name: /Explorar plataforma/ });
+  await expect(explore).toHaveAttribute("href", "https://alquileres.atajolab.com.ar");
+  await expect(explore).toHaveAttribute("target", "_blank");
+  await expect(section.getByText("Propuesta digital")).toHaveCount(4);
   await expect(page.locator("main")).not.toContainText(/Próximamente/);
 
   await section.scrollIntoViewIfNeeded();

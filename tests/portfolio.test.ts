@@ -23,9 +23,12 @@ test("proposals are named by sector and never presented as clients, quotes or pr
     const copy = getPortfolioCopy(locale);
     const text = JSON.stringify([getPortfolioItems(locale), copy]);
     assert.doesNotMatch(text, /Kadosh|Polaris|Ponte|San Mart[ií]n|C&C|C[aá]mara Inmobiliaria/i);
-    assert.doesNotMatch(text, /https?:\/\/|\/d\/|token|presupuesto|testimonio|testimonial|pr[oó]ximamente|coming soon/i);
+    assert.doesNotMatch(text.replaceAll("https://alquileres.atajolab.com.ar", ""), /https?:\/\/|\/d\/|token|presupuesto|testimonio|testimonial|pr[oó]ximamente|coming soon/i);
     assert.match(text, /datos de muestra|sample data/);
   }
   assert.equal(getPortfolioCopy("es").own.name, "Alquilo Formosa");
+  assert.equal(getPortfolioCopy("es").own.href, "https://alquileres.atajolab.com.ar");
+  assert.equal(getPortfolioCopy("es").own.cta, "Explorar plataforma");
+  assert.equal(getPortfolioCopy("es").proposalBadge, "Propuesta digital");
   assert.ok(existsSync(join("public", getPortfolioCopy("es").own.image.src)));
 });

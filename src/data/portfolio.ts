@@ -55,8 +55,8 @@ const itemSources: PortfolioItemSource[] = [
     },
     highlights: { es: ["Catálogo con filtros", "Fichas por unidad", "Panel de gestión"], en: ["Filtered catalog", "Unit pages", "Management dashboard"] },
     alt: {
-      es: "Catálogo de una concesionaria con filtros por marca, modelo y condición, y tarjetas de autos con precio. Demostración con datos de muestra.",
-      en: "A dealership catalog with brand, model and condition filters and car cards with prices. Demonstration with sample data.",
+      es: "Catálogo de una concesionaria con filtros por marca, modelo y condición, y tarjetas de autos con precio.",
+      en: "A dealership catalog with brand, model and condition filters and car cards with prices.",
     },
   },
   {
@@ -70,8 +70,8 @@ const itemSources: PortfolioItemSource[] = [
     },
     highlights: { es: ["Noticias y comunicados", "Plantel y partidos", "Panel para el club"], en: ["News and announcements", "Squad and matches", "Club dashboard"] },
     alt: {
-      es: "Sección de últimas noticias de un portal de club deportivo, con filtros por categoría y una nota destacada. Propuesta conceptual con datos de muestra.",
-      en: "Latest news section of a sports club portal, with category filters and a featured story. Concept proposal with sample data.",
+      es: "Panel de contenidos de un club deportivo con la portada editable a la izquierda y su vista previa en el portal a la derecha.",
+      en: "Content dashboard of a sports club with the editable front page on the left and its portal preview on the right.",
     },
   },
   {
@@ -85,8 +85,8 @@ const itemSources: PortfolioItemSource[] = [
     },
     highlights: { es: ["Filtros de búsqueda", "Fichas con galería", "Consulta por WhatsApp"], en: ["Search filters", "Gallery listings", "WhatsApp enquiries"] },
     alt: {
-      es: "Listado de propiedades en venta con filtros laterales y tarjetas de casas y departamentos con precio. Demostración con fotos de referencia.",
-      en: "Listing of properties for sale with side filters and cards of houses and apartments with prices. Demonstration with reference photos.",
+      es: "Listado de propiedades en venta con filtros laterales y tarjetas de casas y departamentos con precio.",
+      en: "Listing of properties for sale with side filters and cards of houses and apartments with prices.",
     },
   },
   {
@@ -100,8 +100,8 @@ const itemSources: PortfolioItemSource[] = [
     },
     highlights: { es: ["Pedido de turnos", "Telemedicina", "Gestión de agenda"], en: ["Appointment requests", "Telemedicine", "Schedule management"] },
     alt: {
-      es: "Página de telemedicina de un centro médico con los servicios incluidos, pasos para pedir la videoconsulta y una foto ilustrativa. Demostración con datos de muestra.",
-      en: "Telemedicine page of a medical center with included services, steps to request a video consultation and an illustrative photo. Demonstration with sample data.",
+      es: "Portada de un centro médico con el botón para pedir turno, el próximo horario disponible y una fotografía ilustrativa de una consulta.",
+      en: "Home page of a medical center with the appointment button, the next available slot and an illustrative photo of a consultation.",
     },
   },
 ];
@@ -122,7 +122,8 @@ export interface PortfolioCopy {
     badge: string;
     description: string;
     highlights: string[];
-    note: string;
+    cta: string;
+    href: string;
     alt: string;
     image: PortfolioImage;
   };
@@ -133,8 +134,8 @@ const copy: Record<Locale, PortfolioCopy> = {
     eyebrow: "Proyectos seleccionados",
     titleLead: "Ideas convertidas en",
     titleAccent: "soluciones digitales.",
-    note: "Propuestas y demostraciones funcionales que desarrollamos para distintos sectores. Usan datos de muestra y no son clientes ni trabajos entregados.",
-    proposalBadge: "Propuesta demostrativa",
+    note: "Propuestas que armamos para distintos sectores. Son demostraciones de nuestro trabajo, con datos de muestra.",
+    proposalBadge: "Propuesta digital",
     prev: "Proyectos anteriores",
     next: "Proyectos siguientes",
     railLabel: "Propuestas y demostraciones por sector",
@@ -146,8 +147,9 @@ const copy: Record<Locale, PortfolioCopy> = {
       description:
         "Buscador de alquileres de Formosa Capital con mapa, filtros por barrio, precio y ambientes, favoritos, comparador y publicación de avisos para particulares e inmobiliarias.",
       highlights: ["Mapa de Formosa Capital", "Favoritos y comparador", "Publicación de avisos"],
-      note: "Imagen de la vista de demostración: los avisos, fotos y precios son de prueba.",
-      alt: "Alquilo Formosa: listado de alquileres con filtros rápidos y un mapa de Formosa Capital con precios. Vista de demostración con avisos ficticios.",
+      cta: "Explorar plataforma",
+      href: "https://alquileres.atajolab.com.ar",
+      alt: "Alquilo Formosa: listado de alquileres con filtros rápidos y un mapa de Formosa Capital con precios.",
       image: image("alquilo-formosa"),
     },
   },
@@ -155,8 +157,8 @@ const copy: Record<Locale, PortfolioCopy> = {
     eyebrow: "Selected projects",
     titleLead: "Ideas turned into",
     titleAccent: "digital solutions.",
-    note: "Proposals and working demonstrations we built for different sectors. They use sample data and are not clients or delivered work.",
-    proposalBadge: "Demo proposal",
+    note: "Proposals we built for different sectors. They are demonstrations of our work, with sample data.",
+    proposalBadge: "Digital proposal",
     prev: "Previous projects",
     next: "Next projects",
     railLabel: "Proposals and demonstrations by sector",
@@ -168,8 +170,9 @@ const copy: Record<Locale, PortfolioCopy> = {
       description:
         "A rental search for Formosa city with a map, filters by neighborhood, price and rooms, favorites, a comparison tool and listing publishing for owners and agencies.",
       highlights: ["Map of Formosa city", "Favorites and comparison", "Listing publishing"],
-      note: "Image from the demonstration view: listings, photos and prices are test data.",
-      alt: "Alquilo Formosa: rental listings with quick filters and a map of Formosa city with prices. Demonstration view with fictional listings.",
+      cta: "Explore the platform",
+      href: "https://alquileres.atajolab.com.ar",
+      alt: "Alquilo Formosa: rental listings with quick filters and a map of Formosa city with prices.",
       image: image("alquilo-formosa"),
     },
   },
